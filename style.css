@@ -166,6 +166,14 @@ ul.list .note {
   font-variant-numeric: tabular-nums;
 }
 
+ul.list .stats {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
 ul.list .aside {
   color: var(--muted);
 }
