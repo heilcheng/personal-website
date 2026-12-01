@@ -116,11 +116,29 @@
     </details>
   </section>
 
+  <section class="message">
+    <h2>Leave a message</h2>
+    <form id="msg-form" novalidate>
+      <label class="sr-only" for="msg-body">Your message</label>
+      <textarea id="msg-body" name="message" rows="4" maxlength="2000" required
+        placeholder="Say hi, recommend a book, or challenge me to a game."></textarea>
+      <div class="msg-row">
+        <label class="sr-only" for="msg-from">Your email</label>
+        <input id="msg-from" name="email" type="email" required autocomplete="email"
+          placeholder="your email, so I can reply" />
+        <input type="text" name="_honey" class="msg-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit" id="msg-send">[send]</button>
+      </div>
+      <p id="msg-status" class="msg-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
   <footer>
     <a href="mailto:haileycheng@proton.me">haileycheng [at] proton [dot] me</a>
   </footer>
 
 </div>
 <script src="/stars.js" defer></script>
+<script src="/message.js" defer></script>
 </body>
 </html>

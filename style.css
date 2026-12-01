@@ -90,6 +90,7 @@ header {
 .hail a { text-decoration: none; }
 .hail a:hover { color: inherit; opacity: 0.75; }
 
+.sr-only,
 .hail .sr-only {
   position: absolute;
   width: 1px;
@@ -245,6 +246,74 @@ details.entry summary:hover::after { color: var(--fg); }
 }
 
 .entry-body li { margin: 0.2rem 0; }
+
+/* ---- Leave a message ---- */
+
+.message form { max-width: 680px; }
+
+.message textarea,
+.message input[type="email"] {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.message textarea { resize: vertical; min-height: 6rem; }
+
+.message textarea:focus,
+.message input[type="email"]:focus {
+  outline: none;
+  border-color: var(--muted);
+}
+
+.message ::placeholder { color: var(--muted); }
+
+.msg-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.msg-row input[type="email"] { flex: 1 1 auto; min-width: 0; }
+
+.msg-honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+#msg-send {
+  flex: none;
+  padding: 0.3rem 0.6rem;
+  border: 1.5px solid var(--box);
+  border-radius: 8px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#msg-send:hover:not(:disabled) { background: var(--fg); color: var(--bg); }
+
+#msg-send:disabled { opacity: 0.5; cursor: default; }
+
+.msg-status {
+  min-height: 1.4rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.msg-status.err { color: #c0392b; }
 
 /* ---- Post pages ---- */
 
