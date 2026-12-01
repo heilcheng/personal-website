@@ -76,13 +76,13 @@ header {
 
 .hail {
   margin: 0;
-  font-family: "Reenie Beanie", "Bradley Hand", cursive;
+  font-family: "Herr Von Muellerhoff", "Snell Roundhand", cursive;
   font-weight: 400;
-  font-size: 6rem;
-  line-height: 0.85;
-  letter-spacing: 0.02em;
-  -webkit-text-stroke: 1.1px currentColor;
-  transform: rotate(-4deg);
+  font-size: 6.4rem;
+  line-height: 0.9;
+  letter-spacing: 0;
+  padding: 0 0.6rem 0 0.1rem;
+  transform: rotate(-3deg);
   transform-origin: left center;
   text-decoration: none;
 }
@@ -178,6 +178,32 @@ footer {
 
 footer a { color: var(--muted); }
 
+/* ---- Collapsible shelf ---- */
+
+details.shelf summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+details.shelf summary::-webkit-details-marker { display: none; }
+
+details.shelf summary h2 { margin: 0; }
+
+details.shelf summary::after {
+  content: "[+]";
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+details.shelf[open] summary::after { content: "[\2212]"; }
+
+details.shelf summary:hover::after { color: var(--fg); }
+
+details.shelf[open] summary { margin-bottom: 0.85rem; }
+
 /* ---- Post pages ---- */
 
 .post-head { margin-bottom: 2rem; }
@@ -259,7 +285,7 @@ article.prose { max-width: 680px; }
 @media (max-width: 600px) {
   .wrap { padding: 1.6rem 1.1rem 2.4rem; }
   header { margin-bottom: 2rem; }
-  .hail { font-size: 4.4rem; }
+  .hail { font-size: 4.8rem; }
   nav.links { gap: 0.1rem; font-size: 0.8rem; }
   ul.list li { gap: 0.9rem; }
   .post-head h1 { font-size: 1.6rem; }
