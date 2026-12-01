@@ -204,6 +204,48 @@ details.shelf summary:hover::after { color: var(--fg); }
 
 details.shelf[open] summary { margin-bottom: 0.85rem; }
 
+/* ---- Writing ---- */
+
+.writing .lead {
+  max-width: 680px;
+  margin: 0 0 0.9rem;
+  color: var(--soft);
+}
+
+details.entry { max-width: 680px; }
+
+details.entry summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.3rem 0;
+}
+
+details.entry summary::-webkit-details-marker { display: none; }
+
+details.entry summary::after {
+  content: " [+]";
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+details.entry[open] summary::after { content: " [\2212]"; }
+
+details.entry summary:hover::after { color: var(--fg); }
+
+.entry-body {
+  padding: 0.4rem 0 0.2rem;
+  color: var(--soft);
+}
+
+.entry-body p { margin: 0 0 0.8rem; }
+
+.entry-body ul {
+  margin: 0 0 0.8rem;
+  padding-left: 1.2rem;
+}
+
+.entry-body li { margin: 0.2rem 0; }
+
 /* ---- Post pages ---- */
 
 .post-head { margin-bottom: 2rem; }
