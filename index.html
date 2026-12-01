@@ -2,167 +2,108 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Hailey Cheng 鄭曦琳</title>
-<meta name="description" content="Hailey Cheng — co-founder at Coglix Labs. Previously evals for medical LLMs at Google DeepMind." />
-<meta property="og:title" content="Hailey Cheng 鄭曦琳" />
-<meta property="og:description" content="Co-founder at Coglix Labs. Previously evals for medical LLMs at Google DeepMind." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hailey Cheng</title>
+<meta name="description" content="Hailey Cheng. Writing, hobbies, and things I make for fun." />
+<meta property="og:title" content="Hailey Cheng" />
+<meta property="og:description" content="Writing, hobbies, and things I make for fun." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://haileycheng.com/" />
 <link rel="canonical" href="https://haileycheng.com/" />
-<meta name="theme-color" content="#f1f4f3" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦈</text></svg>" />
-<link rel="stylesheet" href="style.css?v=20261028c" />
-<script>
-  (function () {
-    try {
-      var saved = localStorage.getItem("theme");
-      if (saved === "light" || saved === "dark") {
-        document.documentElement.setAttribute("data-theme", saved);
-      }
-    } catch (e) {}
-  })();
-</script>
-<noscript><style>
-  #docs { display: block !important; }
-  #docs section { margin-bottom: 1.6rem; }
-  #window { display: none; }
-  body { display: block; }
-</style></noscript>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐕</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Reenie+Beanie&display=swap" />
+<link rel="stylesheet" href="/style.css" />
+<script src="/theme.js"></script>
 </head>
 <body>
-<canvas id="ocean" aria-hidden="true"></canvas>
+<div class="wrap">
 
-<p id="hint" class="sans">Click anywhere in the water to feed the fish.</p>
-
-<div id="window" role="application" aria-label="Terminal">
-  <header id="headerbar">
-    <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-    <h1 id="title" class="sans">hailey — -zsh</h1>
-    <div class="hb-right">
-      <button class="hb-btn" id="menu-btn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" title="Menu">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-          <path d="M2.5 4h11M2.5 8h11M2.5 12h11"/>
-        </svg>
-      </button>
-    </div>
-    <div id="menu" class="popover sans" hidden>
-      <button type="button" data-action="feed">Feed the fish</button>
-      <button type="button" data-action="theme">Toggle light / dark</button>
-      <button type="button" data-action="clear">Clear screen</button>
-      <button type="button" data-action="help">Help</button>
-    </div>
+  <header>
+    <h1 class="hail"><a href="/">Hail<span class="sr-only">ey Cheng</span></a></h1>
+    <nav class="links" aria-label="Elsewhere">
+      <a href="https://linkedin.com/in/heilcheng" title="LinkedIn">[li]</a>
+      <a href="https://x.com/haileyhmt" title="X">[x]</a>
+      <a href="https://www.threads.net/@hmtwinter" title="Threads">[th]</a>
+      <a href="https://github.com/heilcheng" title="GitHub">[gh]</a>
+      <button type="button" id="theme" title="Light or dark" aria-label="Switch between light and dark">[&#9680;]</button>
+    </nav>
   </header>
 
-  <main id="term">
-    <div id="screen" role="log" aria-live="polite" aria-label="Terminal output"></div>
-
-    <div id="input-line"><span class="prompt">hailey@haileycheng ~ %</span><span id="typed" aria-hidden="true"></span><span id="cursor" aria-hidden="true">&nbsp;</span><span id="typed-after" aria-hidden="true"></span><input id="cmdline" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type a command" /></div>
-  </main>
-
-  <nav class="chips sans" id="chips" aria-label="Quick commands">
-    <button type="button" data-cmd="who">about</button>
-    <button type="button" data-cmd="experience">work</button>
-    <button type="button" data-cmd="stuff">stuff</button>
-    <button type="button" data-cmd="interests">interests</button>
-    <button type="button" data-cmd="contact">contact</button>
-    <button type="button" data-cmd="msg">message me</button>
-    <button type="button" data-cmd="feed">feed fish</button>
-    <button type="button" data-cmd="help">help</button>
-  </nav>
-</div>
-
-<!-- Content lives in the DOM so it works without JS and stays crawlable. -->
-<div id="docs" hidden>
-
-  <section data-cmd="screenfetch">
-    <div class="fetch">
-      <div class="hello sans">
-        <p class="name">Hailey Cheng <span>鄭曦琳</span></p>
-        <p class="tagline">Co-founder of Coglix Labs. CS, Math &amp; Stats at Columbia.</p>
-      </div>
-      <dl class="info">
-        <div><dt>Origin</dt><dd>Hong Kong</dd></div>
-        <div><dt>Role</dt><dd>Co-founder @ Coglix Labs</dd></div>
-        <div><dt>Prev</dt><dd>Google DeepMind, Founders Inc.</dd></div>
-        <div><dt>Uni</dt><dd>Columbia University (CS, Math, Stats)</dd></div>
-        <div><dt>Focus</dt><dd>AI for neuro-recovery</dd></div>
-      </dl>
-      <nav class="socials" aria-label="Contact">
-        <a href="mailto:haileycheng@proton.me" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></a>
-        <a href="https://github.com/heilcheng" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-        <a href="https://linkedin.com/in/heilcheng" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg></a>
-        <a href="https://www.threads.net/@hmtwinter" aria-label="Threads" title="Threads" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
-        <a href="https://x.com/haileyhmt" aria-label="X" title="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-      </nav>
-    </div>
+  <section class="about">
+    <h2>About</h2>
+    <p>I'm Hailey. I study CS, math and stats at
+      <a href="https://www.columbia.edu">Columbia</a>, and most days I'm building
+      <a href="https://bonet.care">Bonet</a> at Coglix Labs, a daily home practice app
+      that helps older adults keep moving, speaking and thinking.</p>
+    <p>I grew up in Hong Kong and now live in New York. Away from the laptop I'm usually
+      in a kayak, on a tennis court, or at a chessboard. I make pasta by hand and I'm
+      always hunting for the best bowl of ramen in whatever city I'm in.</p>
+    <p>I write when something won't leave my head: biology, privacy, math, food,
+      and the people I learn from.</p>
   </section>
 
-  <section data-cmd="about">
-    <div class="row">cs, math &amp; stats at columbia university, working on ai for neuro-recovery.</div>
-    <div class="row">at this moment: building <a href="https://bonet.care">bonet</a>, a daily home practice app for older adults, at coglix labs.</div>
+  <section>
+    <h2>Writing</h2>
+    <ul class="list">
+<!-- writing:start -->
+      <li><span class="what"><a href="/writing/the-art-of-invisibility/">the art of invisibility</a></span><span class="note">Dec 2025</span></li>
+      <li><span class="what"><a href="/writing/sama/">sama</a></span><span class="note">Dec 2025</span></li>
+      <li><span class="what"><a href="/writing/reasons-to-do-math/">reasons to do math</a></span><span class="note">Dec 2025</span></li>
+      <li><span class="what"><a href="/writing/my-self-built-mechanical-keyboard/">my self-built mechanical keyboard</a></span><span class="note">Dec 2025</span></li>
+      <li><span class="what"><a href="/writing/eataly/">eataly</a></span><span class="note">Dec 2025</span></li>
+      <li><span class="what"><a href="/writing/durov/">durov</a></span><span class="note">Dec 2025</span></li>
+      <li><span class="what"><a href="/writing/biohacking/">biohacking</a></span><span class="note">Dec 2025</span></li>
+      <li><span class="what"><a href="/writing/things-i-find-useful/">things i find useful</a></span><span class="note">Dec 2025</span></li>
+      <li><span class="what"><a href="/writing/the-iteration/">the iteration</a></span><span class="note">Dec 2025</span></li>
+      <li><span class="what"><a href="https://medium.com/@heilcheng2-c/%E5%AE%8C%E6%95%B4%E5%88%86%E6%9E%90%E5%8F%8A%E8%AD%89%E6%93%9A-%E9%A6%99%E6%B8%AF%E5%90%8D%E6%A0%A1%E4%B8%AD%E5%AD%B8%E7%94%9F%E7%99%BC%E6%98%8E-medisafe-%E6%87%89%E7%94%A8%E7%A8%8B%E5%BC%8F%E4%B9%8B%E7%88%AD%E8%AD%B0-43c18f1d8c1b">the medisafe controversy, with evidence (chinese)</a> <span class="aside">(medium)</span></span><span class="note">Jun 2025</span></li>
+      <li><span class="what"><a href="https://medium.com/@heilcheng2-c/how-i-landed-a-google-deepmind-project-in-google-summer-of-code-2025-a-step-by-step-guide-ccb2dee66769">how i landed a google deepmind project in gsoc 2025</a> <span class="aside">(medium)</span></span><span class="note">May 2025</span></li>
+<!-- writing:end -->
+    </ul>
   </section>
 
-  <section data-cmd="experience">
-    <div class="row"><span class="k">Co-founder</span> <span class="org">Coglix Labs</span> <span class="dim">2026 — present</span></div>
-    <div class="sub">building <a href="https://bonet.care">Bonet</a>: daily home practice for older adults, with movement, speaking and brain games</div>
-    <div class="row"><span class="k">Founder in Residence</span> <span class="org">Founders, Inc.</span> <span class="dim">2026</span></div>
-    <div class="sub">canopy i</div>
-    <div class="row"><span class="k">Google Summer of Code</span> <span class="org">Google DeepMind</span> <span class="dim">2025</span></div>
-    <div class="sub">evals for medical LLMs</div>
-    <div class="row"><span class="k">SEE</span> <span class="org">Jane Street</span> <span class="dim">2025</span></div>
-    <div class="sub">trading and research track</div>
+  <section>
+    <h2>Playing</h2>
+    <ul class="list">
+      <li><span class="what">Chess</span><span class="note">2000 elo, chess.com</span></li>
+      <li><span class="what">Splatoon 2, ex-pro on Kensa Octobrush</span><span class="note">2600+ X Power</span></li>
+      <li><span class="what">Guinness World Record, a 42 m dragon out of 38,000 balloons</span><span class="note">2024</span></li>
+      <li><span class="what">Tennis, kayaking, poker</span></li>
+      <li><span class="what">Pasta, by hand</span><span class="note"><a href="/writing/eataly/">my notes</a></span></li>
+      <li><span class="what">Building my own mechanical keyboard</span><span class="note"><a href="/writing/my-self-built-mechanical-keyboard/">build log</a></span></li>
+    </ul>
   </section>
 
-  <section data-cmd="education">
-    <div class="row"><span class="k">Columbia University</span> <span class="org">CS, Math, Stats</span></div>
-    <div class="sub">3x research on ML/math + biology in the former uni</div>
-    <div class="row"><span class="k">UC Berkeley</span> <span class="org">Applied Math</span></div>
-    <div class="sub">exchange on fully funded scholarship</div>
+  <section>
+    <h2>Making</h2>
+    <ul class="list">
+      <li><span class="what"><a href="https://github.com/heilcheng/awesome-agent-skills">awesome-agent-skills</a>, a directory of agent skills and guides</span><span class="note" data-stars="heilcheng/awesome-agent-skills">&#9733; 6,449</span></li>
+      <li><span class="what"><a href="https://github.com/heilcheng/openevals">openevals</a>, a fast Rust benchmark for open-weight LLMs</span><span class="note" data-stars="heilcheng/openevals">&#9733; 138</span></li>
+    </ul>
   </section>
 
-  <section data-cmd="stuff">
-    <div class="row"><span class="b">*</span> Guinness World Record holder — 42m dragon, 38,000 balloons</div>
-    <div class="row"><span class="b">*</span> 2000 elo @ chess.com</div>
-    <div class="row"><span class="b">*</span> activist / whistleblower @ the
-      <a href="https://en.wikipedia.org/wiki/MediSafe_controversy">MediSafe controversy</a></div>
-    <div class="row"><span class="b">*</span> built
-      <a href="https://github.com/heilcheng/awesome-agent-skills">awesome-agent-skills</a>
-      <span class="star" data-stars="heilcheng/awesome-agent-skills">&#9733; 6,174</span></div>
-    <div class="sub">a directory of agent skills, tutorials and guides</div>
-    <div class="row"><span class="b">*</span> ex-pro Splatoon 2 player — peak 2600+ X Power on Kensa Octobrush</div>
-
-    <div class="row spacer">&nbsp;</div>
-    <div class="row heading">selected awards</div>
-    <div class="row"><span class="b">*</span> Gold Medal, International Data Science Olympiad</div>
-    <div class="row"><span class="b">*</span> Gold Medal, International Blockchain Olympiad</div>
-    <div class="row"><span class="b">*</span> Silver Medal, International Olympiad in Cryptography</div>
+  <section>
+    <h2>Reading</h2>
+    <ul class="list">
+      <li><span class="what">The Social Contract</span><span class="note">Rousseau</span></li>
+      <li><span class="what">On Liberty</span><span class="note">Mill</span></li>
+      <li><span class="what">The Spirit of the Laws</span><span class="note">Montesquieu</span></li>
+      <li><span class="what">Distinction</span><span class="note">Bourdieu</span></li>
+      <li><span class="what">Thus Spoke Zarathustra</span><span class="note">Nietzsche</span></li>
+      <li><span class="what">The Agony of Eros</span><span class="note">Byung-Chul Han</span></li>
+      <li><span class="what">A Concise History of Hong Kong</span><span class="note">John M. Carroll</span></li>
+      <li><span class="what">The Watching Brief</span><span class="note">Margaret Ng</span></li>
+      <li><span class="what">The Art of Invisibility</span><span class="note">Kevin Mitnick</span></li>
+      <li><span class="what">Digital Minimalism</span><span class="note">Cal Newport</span></li>
+    </ul>
   </section>
 
-  <section data-cmd="interests">
-    <div class="row"><span class="b">&gt;</span> Neurorehabilitation and multimodal sensing</div>
-    <div class="row"><span class="b">&gt;</span> Mathematical biology</div>
-    <div class="row"><span class="b">&gt;</span> AI for biomedicine</div>
-    <div class="row"><span class="b">&gt;</span> Adaptive, neuroscience-informed interfaces</div>
-    <div class="row"><span class="b">&gt;</span> Simulation over wet lab</div>
-    <div class="row spacer">&nbsp;</div>
-    <div class="row dim">away from the keyboard:</div>
-    <div class="row"><span class="b">&gt;</span> tennis, chess, poker, kayaking, and making pasta by hand</div>
-  </section>
-
-  <section data-cmd="contact">
-    <div class="row"><span class="k">mail</span>     <a href="mailto:haileycheng@proton.me">haileycheng@proton.me</a></div>
-    <div class="row"><span class="k">github</span>   <a href="https://github.com/heilcheng">github.com/heilcheng</a></div>
-    <div class="row"><span class="k">linkedin</span> <a href="https://linkedin.com/in/heilcheng">linkedin.com/in/heilcheng</a></div>
-    <div class="row"><span class="k">coglix</span>   <a href="https://coglixlabs.com">coglixlabs.com</a></div>
-    <div class="row"><span class="k">bonet</span>    <a href="https://bonet.care">bonet.care</a></div>
-    <div class="sub">or just type <span class="b">msg</span> &lt;whatever you want to say&gt;</div>
-  </section>
+  <footer>
+    <a href="mailto:haileycheng@proton.me">haileycheng [at] proton [dot] me</a>
+  </footer>
 
 </div>
-
-<script src="terminal.js?v=20261028c"></script>
-<script src="theme.js?v=20261028c"></script>
-<script src="sharks.js?v=20261028c"></script>
+<script src="/stars.js" defer></script>
 </body>
 </html>

@@ -1,13 +1,16 @@
 # personal-website
 
-An interactive terminal, drawn as a macOS-style window on a white page with a slow
-gray mist behind it. Black, white and Apple's system grays only. Type commands (`help`, `who`, `stuff`, `ls`, `cat experience.txt`, `msg ...`)
-to read about me.
+My site at haileycheng.com. Plain HTML and CSS, served by GitHub Pages.
 
-`index.html`, `style.css`, `terminal.js`, `theme.js`. No build step.
-Served by GitHub Pages at haileycheng.com.
+- `index.html` is the home page. Edit it directly.
+- `posts/*.md` are my posts. `build.py` turns them into `writing/<slug>/` and refreshes the writing list on the home page.
 
-Content lives as markup in `#docs`, so the page still reads fine with JavaScript off.
+To add a post, drop a markdown file with `title`, `publishedAt` and `summary` front matter into `posts/`, then:
+
+```bash
+pip install markdown
+python3 build.py
+```
 
 Preview locally:
 
