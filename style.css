@@ -68,10 +68,11 @@ button:focus-visible {
 
 header {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2.4rem;
+  gap: 0.9rem;
+  margin-bottom: 2.6rem;
+  text-align: center;
 }
 
 .hail {
@@ -81,9 +82,9 @@ header {
   font-size: 4rem;
   line-height: 0.9;
   letter-spacing: 0;
-  padding: 0 0.6rem 0 0.1rem;
+  padding: 0 0.4rem;
   transform: rotate(-3deg);
-  transform-origin: left center;
+  transform-origin: center;
   text-decoration: none;
 }
 
