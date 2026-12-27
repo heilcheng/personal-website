@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Herr+Von+Muellerhoff&display=swap" />
-<link rel="stylesheet" href="/style.css?v=10" />
+<link rel="stylesheet" href="/style.css?v=11" />
 <script src="/theme.js"></script>
 </head>
 <body class="home">
@@ -60,8 +60,7 @@
 
   <section class="commonplace">
     <h2>札記</h2>
-    <p>札記（Commonplace Book）是一種古老的<a href="https://en.wikipedia.org/wiki/Commonplace_book">文人傳統</a>，名稱源自拉丁文 <em lang="la">loci communes</em>，意思是把值得記住的東西收進自己的本子裏。洛克（John Locke）為他的札記想出了一套<a href="https://publicdomainreview.org/collection/john-lockes-method-for-common-place-books-1685">頗為巧妙的索引方法</a>。我的札記就放在這裏。</p>
-    <p>收錄我寫過的文字，還有我希望更多人讀到的書。</p>
+    <p>札記（Commonplace Book）是一種古老的<a href="https://en.wikipedia.org/wiki/Commonplace_book">文人傳統</a>，名稱源自拉丁文 <em lang="la">loci communes</em>，意思是把值得記住的東西收進自己的本子裏。洛克（John Locke）為他的札記想出了一套<a href="https://publicdomainreview.org/collection/john-lockes-method-for-common-place-books-1685">頗為巧妙的索引方法</a>。</p>
     <div class="row">
     <details class="entry" id="writing">
       <summary>寫作</summary>
@@ -135,6 +134,7 @@
     </div>
   </section>
 
+  <div class="last">
   <section>
     <details class="shelf">
       <summary><h2>興趣</h2>
@@ -155,7 +155,7 @@
   </section>
 
   <section class="message">
-    <details class="shelf">
+    <details class="shelf" id="message">
       <summary><h2>留言</h2></summary>
     <form id="msg-form" novalidate>
       <label class="sr-only" for="msg-body">你的留言</label>
@@ -176,9 +176,12 @@
   <footer>
     <a href="mailto:haileycheng@proton.me">haileycheng [at] proton [dot] me</a>
   </footer>
+  </div>
 
 </div>
 <script>
+  // Phones give each section its own screen, so there is room for the form.
+  if (window.matchMedia("(max-width: 600px)").matches) document.getElementById("message").open = true;
   // Coming back from a post lands on /#writing, so open that list.
   if (location.hash === "#writing") document.getElementById("writing").open = true;
 </script>

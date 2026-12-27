@@ -511,10 +511,35 @@ article.prose { max-width: 680px; }
   .home .hail { font-size: 3rem; }
 }
 
+/* Phones: one section per screen. Text sits at a fixed offset rather than being
+   centred, so nothing jumps when an entry is opened. */
 @media (max-width: 600px) {
-  .home .wrap { padding: 0.8rem 1.1rem; }
-  .home header { margin-bottom: 0.9rem; }
-  .home section { margin-bottom: 1.1rem; }
+  html:has(.home) { scroll-snap-type: y proximity; }
+  .home { font-size: 15.5px; line-height: 1.65; }
+  .home .wrap { padding: 0 1.4rem; }
+  .home header { margin: 0; padding-top: 2.6rem; scroll-snap-align: start; }
+  .home .hail { font-size: 3.8rem; }
+  .home .about { min-height: calc(100vh - 9rem); min-height: calc(100svh - 9rem); padding-top: 3rem; }
+  .home .commonplace,
+  .home .work,
+  .home .last {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 5.5rem 0 2rem;
+    scroll-snap-align: start;
+  }
+  .home section { margin-bottom: 0; }
+  .home h2 { margin-bottom: 0.9rem; }
+  .home section > p { margin-bottom: 0.9rem; }
+  .home details.entry summary { padding: 0.45rem 0; }
+  .home .row { gap: 0 1.4rem; }
+  .home .commonplace .row,
+  .home .work .row { flex-direction: column; }
+  .home .row > details[open] { flex: none; }
+  .home details.shelf summary .lead { margin-top: 0.7rem; }
+  .home .message { margin-top: 3.2rem; }
+  .home .message textarea,
+  .home .message input[type="email"] { font-size: 16px; }   /* no zoom on focus */
 }
 
 /* ---- Small screens ---- */
