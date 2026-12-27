@@ -541,7 +541,7 @@ article.prose { max-width: 680px; }
   .home .row { gap: 0 1.4rem; }
   .home .commonplace .row,
   .home .work .row { flex-direction: column; }
-  .home .row > details[open] { flex: none; }
+  .home .row:not(.small) > details[open] { flex: none; }
   .home details.shelf summary .lead { margin-top: 0.7rem; }
   .home .message { margin-top: 3.2rem; }
   .home .message textarea,
