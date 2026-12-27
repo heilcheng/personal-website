@@ -441,6 +441,12 @@ article.prose { max-width: 680px; }
 
 .prose p { margin: 0 0 1rem; }
 
+.prose .mt-note {
+  margin-bottom: 1.8rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
 .prose .break {
   margin: 1.8rem 0;
   text-align: center;
