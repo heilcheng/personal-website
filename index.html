@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Herr+Von+Muellerhoff&display=swap" />
-<link rel="stylesheet" href="/style.css?v=4" />
+<link rel="stylesheet" href="/style.css?v=5" />
 <script src="/theme.js"></script>
 </head>
 <body>
@@ -37,34 +37,52 @@
     <p>I'm Hailey Cheng (鄭曦琳, Cheng Hei Lam). CS, Math and Stats at
       <a href="https://www.columbia.edu/">Columbia</a>.</p>
     <p>I'm the founder of <a href="https://bonet.care/">Bonet</a> at Coglix Labs, a daily home
-      practice app for older adults. It grew out of caring for a family member after a stroke
-      and a year volunteering at an elderly center.</p>
-    <p>Previously I worked with
-      <a href="https://deepmind.google/">Google DeepMind</a> on medical LLM evaluation through
-      <a href="https://summerofcode.withgoogle.com/">Google Summer of Code</a>, and was a
-      Founder in Residence at <a href="https://f.inc/">Founders, Inc.</a> I was also a gold
-      medalist at the International Data Science Olympiad, representing the Hong Kong team.</p>
-    <p>In Hong Kong I'm known as a social advocate after the
-      <a href="https://en.wikipedia.org/wiki/MediSafe_controversy">MediSafe controversy</a>,
-      and I write about social issues on <a href="https://www.threads.net/@hmtwinter">Threads</a>
-      (108k followers).</p>
+      practice app for older adults.</p>
+    <details class="entry">
+      <summary>More about me</summary>
+      <div class="entry-body">
+        <p>Bonet grew out of caring for a family member after a stroke and a year volunteering
+          at an elderly center.</p>
+        <p>Previously I worked with <a href="https://deepmind.google/">Google DeepMind</a> on
+          medical LLM evaluation through
+          <a href="https://summerofcode.withgoogle.com/">Google Summer of Code</a>, and was a
+          Founder in Residence at <a href="https://f.inc/">Founders, Inc.</a> I was also a gold
+          medalist at the International Data Science Olympiad, representing the Hong Kong team.</p>
+      </div>
+    </details>
+    <p class="hk">In Hong Kong I'm known as a social advocate, and I write about social issues on
+      <a href="https://www.threads.net/@hmtwinter">Threads</a> (108k followers). I also have a
+      <a href="https://zh.wikipedia.org/zh-hant/%E9%84%AD%E6%9B%A6%E7%90%B3" hreflang="zh-Hant">Wikipedia
+      page in Chinese</a>.</p>
+    <details class="entry">
+      <summary>The MediSafe controversy</summary>
+      <div class="entry-body">
+        <p>In June 2025 I publicly questioned the originality of MediSafe, an award-winning AI
+          app for catching prescription errors.
+          <a href="https://en.wikipedia.org/wiki/MediSafe_controversy">Wikipedia</a> has an
+          account of what followed.</p>
+      </div>
+    </details>
   </section>
 
   <section>
-    <h2>Open source contributions</h2>
+    <details class="shelf">
+      <summary><h2>Open source contributions</h2></summary>
     <ul class="list">
       <li><span class="what"><a href="https://github.com/heilcheng/awesome-agent-skills">awesome-agent-skills</a>, a directory of agent skills and guides</span><span class="note" data-stars="heilcheng/awesome-agent-skills">&#9733; 6,449</span></li>
       <li><span class="what"><a href="https://github.com/heilcheng/openevals">openevals</a>, a fast Rust benchmark for open-weight LLMs</span><span class="note" data-stars="heilcheng/openevals">&#9733; 138</span></li>
       <li><span class="what"><a href="https://tryfis.pages.dev/">fis</a>, a privacy-first Mac browser built in Rust.<span class="stats">anti-fingerprinting &middot; tracker and ad blocking</span><span class="stats">599 MB memory &middot; 2.9% idle CPU &middot; 484 ms launch &middot; 4.7 MB app</span><span class="stats">built for personal agents, Obsidian notes and reading papers</span></span><span class="note"><a href="https://tryfis.pages.dev/">tryfis.pages.dev</a></span></li>
       <li><span class="what"><a href="https://www.kaggle.com/haileycheng">Kaggle</a>, public notebooks and competition code</span><span class="note">Competitions Expert</span></li>
     </ul>
+    </details>
   </section>
 
   <section>
-    <h2>Research</h2>
-    <p class="lead">I study how AI systems perform, reason, and fail in scientific and biomedical
+    <details class="shelf">
+      <summary><h2>Research</h2>
+    <span class="lead">I study how AI systems perform, reason, and fail in scientific and biomedical
       settings, with a particular interest in agent evaluation, autonomous experimentation, and
-      model reliability.</p>
+      model reliability.</span></summary>
     <div class="research-cols">
       <div>
         <h3>AI Agents for Science</h3>
@@ -84,45 +102,18 @@
         </ul>
       </div>
     </div>
+    </details>
   </section>
 
-  <section class="writing">
+  <section class="writing" id="writing">
     <h2>Writing</h2>
-    <p class="lead">Still sorting this out. Most of my writing lives on
-      <a href="https://x.com/haileyhmt">X</a>, Goodreads and
-      <a href="https://www.threads.net/@hmtwinter">Threads</a> for now, and I'm slowly moving it here.</p>
-    <details class="entry">
-      <summary>Erdős #64</summary>
-      <div class="entry-body">
-        <p>Erdős #64 is the Erdős–Gyárfás conjecture: if every vertex of a graph has degree at
-          least three, the graph should have a cycle of length 2<sup>k</sup> for some k. It's
-          one of those problems that sounds like a homework exercise and has been open since
-          the 90s. I've spent most of my time on the cubic case, and mostly the bipartite one,
-          since that's where a counterexample would most likely live.</p>
-        <p>The cases I can now prove, a lot of them with a computer doing the finite checking:</p>
-        <ul>
-          <li>Cayley graphs. Every bipartite cubic Cayley graph works, and so does anything
-            built from three shifts on a finite group.</li>
-          <li>Graphs with a lot of algebraic structure: metabelian matching actions, nilpotent
-            ones with abelian stabilisers, and solvable ones of degree p<sup>2</sup> or pq.</li>
-          <li>Affine matchings over any finite field, even when the maps don't commute.</li>
-          <li>Graphs you can tile with disjoint 6-cycles, or with disjoint 10-cycles, plus a few
-            mixtures of the two.</li>
-        </ul>
-        <p>I've also been going at it from the other side, asking what a counterexample would
-          be forced to look like. So far it would need:</p>
-        <ul>
-          <li>a small balanced cut, about n<sup>2/3</sup> edges up to log factors, so it can't
-            be well connected;</li>
-          <li>linearly many small pieces that are almost cut off from the rest;</li>
-          <li>low expansion and low treewidth, because either one forces cycles of every even
-            length in a long range, powers of two included.</li>
-        </ul>
-        <p>Some of the finite steps are formalised in Lean. Nobody outside has checked any of
-          this yet, so treat it as work in progress. I'll write it up properly once it's been
-          reviewed.</p>
-      </div>
-    </details>
+    <p class="lead">Most of my writing lives on Goodreads and
+      <a href="https://www.threads.net/@hmtwinter">Threads</a> for now.
+      <a href="https://x.com/haileyhmt">X</a> is for shitposting, yapping and tech stuff.</p>
+    <ul class="list">
+      <li><span class="what"><a href="/writing/against-good-taste/">Against Good Taste</a></span><span class="note">December 2026</span></li>
+      <li><span class="what"><a href="/writing/erdos-64/">Erdős #64</a></span><span class="note">work in progress</span></li>
+    </ul>
   </section>
 
   <section>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Erdős #64 · Hailey Cheng</title>
+<meta name="description" content="Notes on the Erdős–Gyárfás conjecture: what I can prove so far, and what a counterexample would have to look like." />
+<meta property="og:title" content="Erdős #64" />
+<meta property="og:description" content="Notes on the Erdős–Gyárfás conjecture: what I can prove so far, and what a counterexample would have to look like." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://haileycheng.com/writing/erdos-64/" />
+<link rel="canonical" href="https://haileycheng.com/writing/erdos-64/" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Herr+Von+Muellerhoff&display=swap" />
+<link rel="stylesheet" href="/style.css?v=5" />
+<script src="/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="hail"><a href="/">Hail<span class="sr-only">ey Cheng</span></a></p>
+    <nav class="links" aria-label="Elsewhere">
+      <a href="https://linkedin.com/in/heilcheng" title="LinkedIn">[li]</a>
+      <a href="https://x.com/haileyhmt" title="X">[x]</a>
+      <a href="https://www.threads.net/@hmtwinter" title="Threads">[th]</a>
+      <a href="https://github.com/heilcheng" title="GitHub">[gh]</a>
+      <button type="button" id="theme" title="Light or dark" aria-label="Switch between light and dark">[&#9680;]</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="post-head">
+      <a class="back" href="/#writing">&larr; Writing</a>
+      <h1>Erdős #64</h1>
+      <span class="date">Work in progress</span>
+    </div>
+    <article class="prose">
+      <p>Erdős #64 is the Erdős–Gyárfás conjecture: if every vertex of a graph has degree at
+        least three, the graph should have a cycle of length 2<sup>k</sup> for some k. It's
+        one of those problems that sounds like a homework exercise and has been open since
+        the 90s. I've spent most of my time on the cubic case, and mostly the bipartite one,
+        since that's where a counterexample would most likely live.</p>
+      <p>The cases I can now prove, a lot of them with a computer doing the finite checking:</p>
+      <ul>
+        <li>Cayley graphs. Every bipartite cubic Cayley graph works, and so does anything
+          built from three shifts on a finite group.</li>
+        <li>Graphs with a lot of algebraic structure: metabelian matching actions, nilpotent
+          ones with abelian stabilisers, and solvable ones of degree p<sup>2</sup> or pq.</li>
+        <li>Affine matchings over any finite field, even when the maps don't commute.</li>
+        <li>Graphs you can tile with disjoint 6-cycles, or with disjoint 10-cycles, plus a few
+          mixtures of the two.</li>
+      </ul>
+      <p>I've also been going at it from the other side, asking what a counterexample would
+        be forced to look like. So far it would need:</p>
+      <ul>
+        <li>a small balanced cut, about n<sup>2/3</sup> edges up to log factors, so it can't
+          be well connected;</li>
+        <li>linearly many small pieces that are almost cut off from the rest;</li>
+        <li>low expansion and low treewidth, because either one forces cycles of every even
+          length in a long range, powers of two included.</li>
+      </ul>
+      <p>Some of the finite steps are formalised in Lean. Nobody outside has checked any of
+        this yet, so treat it as work in progress. I'll write it up properly once it's been
+        reviewed.</p>
+    </article>
+  </main>
+
+  <footer>
+    <a href="mailto:haileycheng@proton.me">haileycheng [at] proton [dot] me</a>
+  </footer>
+
+</div>
+</body>
+</html>
