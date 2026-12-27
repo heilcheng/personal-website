@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Erdős #64 · 鄭曦琳</title>
+<meta name="description" content="關於 Erdős–Gyárfás 猜想的筆記：目前能證明甚麼，以及反例必須長成甚麼樣子。" />
+<meta property="og:title" content="Erdős #64" />
+<meta property="og:description" content="關於 Erdős–Gyárfás 猜想的筆記：目前能證明甚麼，以及反例必須長成甚麼樣子。" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://haileycheng.com/zh/writing/erdos-64/" />
+<link rel="canonical" href="https://haileycheng.com/zh/writing/erdos-64/" />
+<link rel="alternate" hreflang="en" href="https://haileycheng.com/writing/erdos-64/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://haileycheng.com/zh/writing/erdos-64/" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Herr+Von+Muellerhoff&display=swap" />
+<link rel="stylesheet" href="/style.css?v=6" />
+<script src="/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="hail"><a href="/zh/">Hail<span class="sr-only">ey Cheng</span></a></p>
+    <nav class="links" aria-label="其他平台">
+      <a href="https://linkedin.com/in/heilcheng" title="LinkedIn">[li]</a>
+      <a href="https://x.com/haileyhmt" title="X">[x]</a>
+      <a href="https://www.threads.net/@hmtwinter" title="Threads">[th]</a>
+      <a href="https://github.com/heilcheng" title="GitHub">[gh]</a>
+      <button type="button" id="theme" title="淺色／深色" aria-label="切換淺色或深色">[&#9680;]</button>
+    </nav>
+    <a class="lang" href="/writing/erdos-64/" lang="en" hreflang="en">Read in English</a>
+  </header>
+
+  <main>
+    <div class="post-head">
+      <a class="back" href="/zh/#writing">&larr; 寫作</a>
+      <h1>Erdős #64</h1>
+      <span class="date">進行中</span>
+    </div>
+    <article class="prose">
+      <p>Erdős #64 就是 Erdős–Gyárfás 猜想：如果一個圖的每個頂點度數都至少是 3，那麼圖中應該有一個長度為 2<sup>k</sup> 的圈（k 為某個整數）。它聽起來像一道功課題，卻從九十年代起一直懸而未決。我大部分時間都花在三次圖（cubic graph）上，尤其是二部圖，因為反例最有可能藏在那裏。</p>
+      <p>目前我能證明的情況如下，當中很多由電腦負責有限部分的驗證：</p>
+      <ul>
+        <li>Cayley 圖：所有二部三次 Cayley 圖都成立，由有限群上三個平移構成的圖也一樣。</li>
+        <li>代數結構豐富的圖：亞阿貝爾（metabelian）匹配作用、穩定子為阿貝爾群的冪零匹配作用，以及度數為 p<sup>2</sup> 或 pq 的可解匹配作用。</li>
+        <li>任何有限域上的仿射匹配，即使那些映射互不交換。</li>
+        <li>可以用互不相交的 6-圈或 10-圈鋪滿的圖，以及兩者的少數混合情況。</li>
+      </ul>
+      <p>我也從另一個方向入手，問反例必須長成甚麼樣子。到目前為止，它需要有：</p>
+      <ul>
+        <li>一個小的平衡割，約 n<sup>2/3</sup> 條邊（忽略對數因子），所以它的連通程度不會很高；</li>
+        <li>線性數量、幾乎與其餘部分隔開的小塊；</li>
+        <li>低擴展性和低樹寬，因為只要其中一項夠高，就會迫使一大段範圍內每個偶數長度的圈都出現，包括 2 的冪。</li>
+      </ul>
+      <p>部分有限步驟已用 Lean 形式化。這些結果還未經外人檢查，所以請當作進行中的工作。等到有人審閱過，我會好好寫成文章。</p>
+    </article>
+
+    <section class="message post-message">
+      <h2>留言</h2>
+      <form id="msg-form" data-page="erdos-64" data-anonymous novalidate>
+        <label class="sr-only" for="msg-body">你的留言</label>
+        <textarea id="msg-body" name="message" rows="4" maxlength="2000" required
+          placeholder="讀完有甚麼想法？只有我會看到。"></textarea>
+        <div class="msg-row">
+          <label class="sr-only" for="msg-from">你的電郵（選填）</label>
+          <input id="msg-from" name="email" type="email" autocomplete="email"
+            placeholder="電郵（選填，想收到回覆才需要）" />
+          <input type="text" name="_honey" class="msg-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" id="msg-send">[送出]</button>
+        </div>
+        <p id="msg-status" class="msg-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a href="mailto:haileycheng@proton.me">haileycheng [at] proton [dot] me</a>
+  </footer>
+
+</div>
+<script src="/message.js?v=2" defer></script>
+</body>
+</html>

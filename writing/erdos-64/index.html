@@ -10,12 +10,14 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://haileycheng.com/writing/erdos-64/" />
 <link rel="canonical" href="https://haileycheng.com/writing/erdos-64/" />
+<link rel="alternate" hreflang="en" href="https://haileycheng.com/writing/erdos-64/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://haileycheng.com/zh/writing/erdos-64/" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Herr+Von+Muellerhoff&display=swap" />
-<link rel="stylesheet" href="/style.css?v=5" />
+<link rel="stylesheet" href="/style.css?v=6" />
 <script src="/theme.js"></script>
 </head>
 <body>
@@ -30,6 +32,7 @@
       <a href="https://github.com/heilcheng" title="GitHub">[gh]</a>
       <button type="button" id="theme" title="Light or dark" aria-label="Switch between light and dark">[&#9680;]</button>
     </nav>
+    <a class="lang" href="/zh/writing/erdos-64/" lang="zh-Hant" hreflang="zh-Hant">點擊轉中文</a>
   </header>
 
   <main>
@@ -67,6 +70,23 @@
         this yet, so treat it as work in progress. I'll write it up properly once it's been
         reviewed.</p>
     </article>
+
+    <section class="message post-message">
+      <h2>Leave a message</h2>
+      <form id="msg-form" data-page="erdos-64" data-anonymous novalidate>
+        <label class="sr-only" for="msg-body">Your message</label>
+        <textarea id="msg-body" name="message" rows="4" maxlength="2000" required
+          placeholder="Thoughts on this one? Only I can see what you write."></textarea>
+        <div class="msg-row">
+          <label class="sr-only" for="msg-from">Your email (optional)</label>
+          <input id="msg-from" name="email" type="email" autocomplete="email"
+            placeholder="your email, only if you want a reply" />
+          <input type="text" name="_honey" class="msg-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" id="msg-send">[send]</button>
+        </div>
+        <p id="msg-status" class="msg-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
   </main>
 
   <footer>
@@ -74,5 +94,6 @@
   </footer>
 
 </div>
+<script src="/message.js?v=2" defer></script>
 </body>
 </html>

@@ -127,6 +127,20 @@ nav.links button:hover {
   color: var(--fg);
 }
 
+.lang {
+  margin-top: -0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.lang:hover { color: var(--fg); }
+
+:lang(zh) body {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC",
+    "Noto Sans HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.75;
+}
+
 /* ---- Sections ---- */
 
 section { margin-bottom: 2.9rem; }
@@ -443,6 +457,13 @@ article.prose { max-width: 680px; }
   border: 0;
   border-top: 1px solid var(--rule);
   margin: 2rem 0;
+}
+
+.post-message {
+  max-width: 680px;
+  margin: 3rem 0 0;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
 }
 
 /* ---- Small screens ---- */
