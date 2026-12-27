@@ -155,7 +155,8 @@ h2 {
 
 .about { max-width: none; }
 
-.about p { margin: 0 0 0.75rem; }
+.about p,
+.commonplace > p { margin: 0 0 0.75rem; }
 
 .about .hk { margin-top: 0.75rem; }
 
@@ -308,12 +309,14 @@ details.entry summary:hover::after { color: var(--fg); }
 
 .entry-body p { margin: 0 0 0.8rem; }
 
-.entry-body ul {
+.entry-body ul:not(.list) {
   margin: 0 0 0.8rem;
   padding-left: 1.2rem;
 }
 
-.entry-body li { margin: 0.2rem 0; }
+.entry-body ul:not(.list) li { margin: 0.2rem 0; }
+
+.entry-body ul.list { color: var(--fg); }
 
 /* ---- Leave a message ---- */
 
