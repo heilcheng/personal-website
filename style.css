@@ -425,6 +425,12 @@ article.prose { max-width: 680px; }
 
 .prose p { margin: 0 0 1rem; }
 
+.prose .break {
+  margin: 1.8rem 0;
+  text-align: center;
+  color: var(--muted);
+}
+
 .prose ul,
 .prose ol {
   margin: 0 0 1rem;
