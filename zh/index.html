@@ -17,10 +17,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Herr+Von+Muellerhoff&display=swap" />
-<link rel="stylesheet" href="/style.css?v=8" />
+<link rel="stylesheet" href="/style.css?v=10" />
 <script src="/theme.js"></script>
 </head>
-<body>
+<body class="home">
 <div class="wrap">
 
   <header>
@@ -31,14 +31,17 @@
       <a href="https://www.threads.net/@hmtwinter" title="Threads">[th]</a>
       <a href="https://github.com/heilcheng" title="GitHub">[gh]</a>
       <button type="button" id="theme" title="淺色／深色" aria-label="切換淺色或深色">[&#9680;]</button>
+      <a class="lang" href="/" lang="en" hreflang="en">Read in English</a>
     </nav>
-    <a class="lang" href="/" lang="en" hreflang="en">Read in English</a>
   </header>
 
   <section class="about">
     <h2>關於我</h2>
     <p>我是鄭曦琳（Hailey Cheng, Cheng Hei Lam），在<a href="https://www.columbia.edu/">哥倫比亞大學</a>修讀電腦科學、數學及統計學。</p>
     <p>我在 Coglix Labs 創辦了 <a href="https://bonet.care/">Bonet</a>，一個讓長者每天在家練習的應用程式。</p>
+    <p>在香港，不少人因為我參與社會議題而認識我。我會在 <a href="https://www.threads.net/@hmtwinter">Threads</a> 寫社會議題（10.8 萬追蹤者）。</p>
+    <p>我也有<a href="https://zh.wikipedia.org/zh-hant/%E9%84%AD%E6%9B%A6%E7%90%B3">中文維基百科條目</a>。</p>
+    <div class="row small">
     <details class="entry">
       <summary>更多關於我</summary>
       <div class="entry-body">
@@ -46,20 +49,20 @@
         <p>我曾透過 <a href="https://summerofcode.withgoogle.com/">Google Summer of Code</a> 與 <a href="https://deepmind.google/">Google DeepMind</a> 合作，評估醫療大型語言模型，也曾在 <a href="https://f.inc/">Founders, Inc.</a> 擔任駐場創辦人。我亦曾代表香港隊參加國際數據科學奧林匹克，獲得金牌。</p>
       </div>
     </details>
-    <p class="hk">在香港，不少人因為我參與社會議題而認識我。我會在 <a href="https://www.threads.net/@hmtwinter">Threads</a> 寫社會議題（10.8 萬追蹤者）。</p>
-    <p>我也有<a href="https://zh.wikipedia.org/zh-hant/%E9%84%AD%E6%9B%A6%E7%90%B3">中文維基百科條目</a>。</p>
     <details class="entry">
       <summary>藥倍安心爭議</summary>
       <div class="entry-body">
         <p>2025 年 6 月，我公開質疑「藥倍安心」（MediSafe）的原創性。那是一個用來找出處方錯誤的 AI 應用程式，曾經獲獎。《南華早報》、《英文虎報》和《香港01》等媒體形容我為吹哨人。事件的後續可參閱<a href="https://zh.wikipedia.org/zh-hant/%E8%97%A5%E5%80%8D%E5%AE%89%E5%BF%83%E7%88%AD%E8%AD%B0">維基百科</a>。</p>
       </div>
     </details>
+    </div>
   </section>
 
   <section class="commonplace">
     <h2>札記</h2>
     <p>札記（Commonplace Book）是一種古老的<a href="https://en.wikipedia.org/wiki/Commonplace_book">文人傳統</a>，名稱源自拉丁文 <em lang="la">loci communes</em>，意思是把值得記住的東西收進自己的本子裏。洛克（John Locke）為他的札記想出了一套<a href="https://publicdomainreview.org/collection/john-lockes-method-for-common-place-books-1685">頗為巧妙的索引方法</a>。我的札記就放在這裏。</p>
     <p>收錄我寫過的文字，還有我希望更多人讀到的書。</p>
+    <div class="row">
     <details class="entry" id="writing">
       <summary>寫作</summary>
       <div class="entry-body writing">
@@ -87,24 +90,16 @@
         </ul>
       </div>
     </details>
+    </div>
   </section>
 
-  <section>
-    <details class="shelf">
-      <summary><h2>開源貢獻</h2></summary>
-    <ul class="list">
-      <li><span class="what"><a href="https://github.com/heilcheng/awesome-agent-skills">awesome-agent-skills</a>，AI agent 技能與指南的目錄</span><span class="note" data-stars="heilcheng/awesome-agent-skills">&#9733; 6,449</span></li>
-      <li><span class="what"><a href="https://github.com/heilcheng/openevals">openevals</a>，用 Rust 寫的開放權重大型語言模型快速評測工具</span><span class="note" data-stars="heilcheng/openevals">&#9733; 138</span></li>
-      <li><span class="what"><a href="https://tryfis.pages.dev/">fis</a>，用 Rust 寫的 Mac 瀏覽器，以私隱為先<span class="stats">防指紋追蹤 &middot; 攔截追蹤器與廣告</span><span class="stats">記憶體 599 MB &middot; 閒置 CPU 2.9% &middot; 啟動 484 ms &middot; 程式 4.7 MB</span><span class="stats">為個人 AI agent、Obsidian 筆記和讀論文而設</span></span><span class="note"><a href="https://tryfis.pages.dev/">tryfis.pages.dev</a></span></li>
-      <li><span class="what"><a href="https://www.kaggle.com/haileycheng">Kaggle</a>，公開 notebook 與比賽程式碼</span><span class="note">Competitions Expert</span></li>
-    </ul>
-    </details>
-  </section>
-
-  <section>
-    <details class="shelf">
-      <summary><h2>研究 / 論文</h2>
-    <span class="lead">我研究 AI 系統在科學與生物醫學場景中如何表現、推理和出錯，尤其關注 agent 評估、自主實驗和模型可靠性。</span></summary>
+  <section class="work">
+    <h2>研究與開源</h2>
+    <p>我研究 AI 系統在科學與生物醫學場景中如何表現、推理和出錯，尤其關注 agent 評估、自主實驗和模型可靠性。</p>
+    <div class="row">
+    <details class="entry">
+      <summary>研究 / 論文</summary>
+      <div class="entry-body">
     <div class="research-cols">
       <div>
         <h3>科學研究中的 AI agent</h3>
@@ -124,11 +119,26 @@
         </ul>
       </div>
     </div>
+      </div>
     </details>
+    <details class="entry">
+      <summary>開源貢獻</summary>
+      <div class="entry-body">
+    <ul class="list">
+      <li><span class="what"><a href="https://github.com/heilcheng/awesome-agent-skills">awesome-agent-skills</a>，AI agent 技能與指南的目錄</span><span class="note" data-stars="heilcheng/awesome-agent-skills">&#9733; 6,449</span></li>
+      <li><span class="what"><a href="https://github.com/heilcheng/openevals">openevals</a>，用 Rust 寫的開放權重大型語言模型快速評測工具</span><span class="note" data-stars="heilcheng/openevals">&#9733; 138</span></li>
+      <li><span class="what"><a href="https://tryfis.pages.dev/">fis</a>，用 Rust 寫的 Mac 瀏覽器，以私隱為先<span class="stats">防指紋追蹤 &middot; 攔截追蹤器與廣告</span><span class="stats">記憶體 599 MB &middot; 閒置 CPU 2.9% &middot; 啟動 484 ms &middot; 程式 4.7 MB</span><span class="stats">為個人 AI agent、Obsidian 筆記和讀論文而設</span></span><span class="note"><a href="https://tryfis.pages.dev/">tryfis.pages.dev</a></span></li>
+      <li><span class="what"><a href="https://www.kaggle.com/haileycheng">Kaggle</a>，公開 notebook 與比賽程式碼</span><span class="note">Competitions Expert</span></li>
+    </ul>
+      </div>
+    </details>
+    </div>
   </section>
 
   <section>
-    <h2>興趣</h2>
+    <details class="shelf">
+      <summary><h2>興趣</h2>
+        <span class="lead">國際象棋、GeoGuessr、Splatoon、鋼琴、網球、賽艇、獨木舟、機械鍵盤、意粉、抹茶、氣球。</span></summary>
     <ul class="list">
       <li><span class="what">國際象棋</span><span class="note">chess.com 等級分 2000</span></li>
       <li><span class="what">GeoGuessr</span><span class="note">最高 1080 分，Master I</span></li>
@@ -141,10 +151,12 @@
       <li><span class="what">煮意粉，最近也用<a href="https://www.marukyu-koyamaen.co.jp/english/about-tea/enjoy-matcha.html">丸久小山園</a>抹茶打薄茶</span></li>
       <li><span class="what">氣球藝術健力士世界紀錄：為龍年用 38,000 個氣球砌成的 42 米長龍</span><span class="note">2024</span></li>
     </ul>
+    </details>
   </section>
 
   <section class="message">
-    <h2>留言</h2>
+    <details class="shelf">
+      <summary><h2>留言</h2></summary>
     <form id="msg-form" novalidate>
       <label class="sr-only" for="msg-body">你的留言</label>
       <textarea id="msg-body" name="message" rows="4" maxlength="2000" required
@@ -158,6 +170,7 @@
       </div>
       <p id="msg-status" class="msg-status" role="status" aria-live="polite"></p>
     </form>
+    </details>
   </section>
 
   <footer>
