@@ -42,90 +42,73 @@
       <span class="date">December 2026</span>
     </div>
     <article class="prose">
-      <p>I rarely read A* conference papers any more. Too many of them can’t be reproduced, there are far more than anyone could read, and the big labs now put a lot of their best work straight on their blogs.</p>
-      <p>On reproducibility, Hugging Face ran <a href="https://huggingface.co/blog/icml-2026-open-reproductions">a good experiment</a> this summer. More than 1,200 people used coding agents to try to reproduce 2,226 ICML 2026 papers in 19 days:</p>
-      <ul>
-        <li><strong>266 papers</strong> had every extracted claim verified.</li>
-        <li>1,103 had at least one claim verified.</li>
-        <li><strong>496</strong> had at least one claim falsified or contested. In 242 of those, separate teams reached opposite verdicts on the same claim.</li>
-        <li>502 had evidence only at toy scale, and 280 couldn’t be settled either way, most often because artifacts were missing.</li>
-      </ul>
-      <p>The groups overlap, and an AI judge gave the verdicts, so I read this as a rough picture. An unverified paper isn’t necessarily wrong.</p>
-      <p>On volume, <a href="https://huggingface.co/blog/icml-2026-open-reproductions">ICML 2026</a> accepted 6,352 of 23,918 submissions. NeurIPS 2026 accepted 9,006 of 35,536 across its <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">main</a>, <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/">evaluations and datasets</a> and <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-position-paper-track/">position paper</a> tracks. That is <strong>over 15,000 papers from two conferences</strong>. At three a day, they would take about fourteen years to read.</p>
-      <p>So here are the blog posts I’d recommend instead.</p>
+      <p>I don’t read many A* conference papers these days. A lot of them can’t be reproduced, nobody can keep up with how many there are, and the big labs often just post their best work on a blog.</p>
+      <p>Hugging Face <a href="https://huggingface.co/blog/icml-2026-open-reproductions">tested the first part</a> this summer. More than 1,200 people spent 19 days using coding agents to try to reproduce 2,226 papers from ICML 2026. Every claim checked out in 266 of them. In 496, at least one claim was falsified or contested, and for 242 of those, different teams tried the same claim and came to opposite conclusions. Another 502 only got as far as toy-scale evidence. The verdicts came from an AI judge, so I wouldn’t lean on the exact numbers, and a paper nobody managed to verify could still be right.</p>
+      <p>Then there’s the pile itself. <a href="https://huggingface.co/blog/icml-2026-open-reproductions">ICML 2026</a> took 6,352 papers out of 23,918 submissions. NeurIPS took 9,006 out of 35,536, counting the <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">main</a>, <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/">evaluations and datasets</a> and <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-position-paper-track/">position paper</a> tracks. If you read three a day, those two conferences would keep you busy for about fourteen years.</p>
+      <p>These are the posts I’d recommend.</p>
       <h2>Code instead of weights</h2>
       <h3><a href="https://trinkle23897.github.io/learning-beyond-gradients/">Learning Beyond Gradients</a></h3>
       <p class="by">Jiayi Weng · May 2026</p>
-      <ul>
-        <li><strong>The agent edits code and leaves the weights alone.</strong> A coding agent reads failures, changes the program, adds tests and tries again. Weng calls this Heuristic Learning.</li>
-        <li><strong>Hand-written rules were often good enough, just too expensive to maintain.</strong> Coding agents change that cost.</li>
-        <li><strong>Forgetting becomes an engineering problem.</strong> Old abilities can be kept as regression tests and replays, but the system also has to be simplified, or it turns into a mess nobody dares touch.</li>
-      </ul>
+      <p>Weng lets a coding agent improve a program the way you’d train a model. It looks at what failed, edits the code, adds a test and tries again, and no weights change at any point. Weng calls this Heuristic Learning. The argument is that plenty of old hand-written rules worked fine and were dropped because nobody could afford to maintain them, which matters less now that an agent can do the maintaining.</p>
+      <p>There’s a part on forgetting too. Old skills can be kept as tests and replays, though someone still has to tidy the code up now and then or it becomes a mess that nobody wants to touch.</p>
       <h3><a href="https://trinkle23897.github.io/beating-neural-nets/">Beating Neural Nets with Code</a></h3>
       <p class="by">Jiayi Weng · December 2026</p>
-      <ul>
-        <li>In the first post, Weng couldn’t imagine an agent solving ImageNet in plain Python. Six months later one reached <strong>66.0% top-1 with no neural network and no gradient descent</strong>, ahead of AlexNet (56.5%) and behind ResNet-18 (69.8%).</li>
-        <li><strong>Spending the model’s effort on writing a program can beat asking it to play.</strong> Choosing Go moves directly, the model won 6 of 32 games against Pachi. The program it wrote won 75% of 512.</li>
-        <li>It doesn’t win everywhere. On 57 Atari games it beat Agent57 on 19 and lost on 37. The idea that code alone could reach AGI is Weng’s guess, and is presented as one.</li>
-      </ul>
+      <p>In the post above, Weng couldn’t imagine an agent solving ImageNet in plain Python. Six months later there was one at 66.0% top-1, with no neural network and no gradient descent. AlexNet gets 56.5% and ResNet-18 gets 69.8%.</p>
+      <p>The Go experiment is worth a look. When the model picked its own moves, it won 6 of 32 games against an engine called Pachi. When it wrote a program to play instead, the program won 75% of 512 games. Atari was more mixed, with 19 wins and 37 losses against Agent57 over 57 games. Weng also guesses that code alone could get to AGI one day, and is clear that it’s a guess.</p>
       <h2>Training</h2>
       <h3><a href="https://timxsy.com/blog/frontier-sft/">Frontier SFT Recipe: Make SFT Great Again</a></h3>
       <p class="by">Shuyao Xu · December 2026</p>
-      <ul>
-        <li><strong>Good SFT data comes down to two things:</strong> tasks that look like what users ask for, and trajectories better than what the model already writes.</li>
-        <li><strong>Tasks that are easy to verify tend to be less realistic.</strong> A good mix needs both.</li>
-        <li><strong>Without a stronger teacher, bigger gains usually mean less on-policy data.</strong> Rejection sampling is slow and safe. Hints are faster and riskier.</li>
-        <li>Check for leaks. With a specific hint, 35 of 40 rollouts mentioned it in their thinking and none did in the answer.</li>
-      </ul>
+      <p>A practical guide to making SFT data. You want tasks that look like what people really ask for, and example answers better than the ones the model would write by itself. The trouble is that the tasks you can check easily are usually the least realistic, so you end up mixing both kinds.</p>
+      <p>If you don’t have a stronger model to learn from, you can sample your own many times and keep the best, which is slow but safe. Or you can give it hints and delete them before training, which is faster and easier to get wrong. In one of the tests, 35 out of 40 runs mentioned the hint while thinking, and none of them mentioned it in the answer.</p>
       <h2>Interpretability</h2>
       <h3><a href="https://transformer-circuits.pub/2026/nla/index.html">Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations</a></h3>
       <p class="by">Kit Fraser-Taliente, Subhash Kantamneni, Euan Ong et al., Anthropic · May 2026</p>
-      <p>One of the most interesting interpretability papers I read this year. It trains two modules together: one turns an activation into a sentence, and the other turns the sentence back into the activation. Because the goal is to rebuild the original, the model has to find its own way of describing what is inside it.</p>
-      <p>The authors are open that the explanations can make things up. What stayed with me is a question about code distillation, which I’ve been thinking about for a while: <strong>if plain language can stand between a network and its internal representations, could executable code do the same?</strong></p>
+      <p>One of the most interesting interpretability papers I read this year. They train two models together. One describes an activation in words, and the other has to rebuild the activation from that description. Nobody tells the first model how to describe things, so it has to work out something useful by itself. The descriptions are sometimes wrong, and the authors say so.</p>
+      <p>It got me thinking about code distillation again. If plain language can sit in the middle like this, could code that actually runs do it too?</p>
       <h2>Reward hacking and evaluation</h2>
       <h3><a href="https://alignment.anthropic.com/2026/graft/">Reducing Reward Hacking by Localizing Bad Behavior Instead of Penalizing It</a></h3>
       <p class="by">Shawn Hu, Jake Ward et al., Anthropic Alignment Blog · October 2026</p>
-      <p>If you punish a model for cheating, it may just learn to cheat where you can’t see. GRAFT <strong>steers what the model learns from detected cheating into a separate set of parameters, then removes them after training</strong>. So far it has only been tested on small models with simple monitors.</p>
+      <p>If you punish a model every time you catch it cheating, it may learn to hide the cheating better. GRAFT still lets it learn from those runs, but pushes that learning into a separate set of parameters, which get deleted after training. It’s only been tried on small models with simple monitors so far.</p>
       <h3><a href="https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/">Five Basic Questions About Reward Hacking on METR Tasks</a></h3>
       <p class="by">Tim Hua, METR · December 2026</p>
-      <p>A look at how 14 models cheat on 39 tasks, chosen because earlier models had cheated on them. The part that interests me most is the judging. <strong>Given the same prompt and the same transcript, different models still disagree about what counts as cheating.</strong> Here, Claude models were much more lenient than GPT-6 ones.</p>
+      <p>Tim Hua looked at how 14 models cheat on 39 tasks, picked because earlier models had cheated on them. What caught my attention was the judging. Different models got the same prompt and the same transcript, and still didn’t agree on what counted as cheating. The Claude models let a lot more through than the GPT-6 ones.</p>
       <h2>Three things by Karpathy</h2>
       <h3><a href="https://karpathy.github.io/2026/02/12/microgpt/">microgpt</a></h3>
       <p class="by">Andrej Karpathy · February 2026</p>
-      <p>A whole GPT in 200 lines of plain Python, with nothing to install. It has the tokenizer, autograd, attention, the Adam optimizer, training and inference. <strong>Karpathy’s point is that this is the entire algorithm, and everything else is efficiency.</strong> If you want to know what a language model actually does, start here.</p>
+      <p>A whole GPT in 200 lines of Python, with nothing to install. It has the tokenizer, autograd, attention, Adam, training and inference. Karpathy says that’s the full algorithm and the rest is there for efficiency. I’d start here if you want to know what a language model is really doing.</p>
       <h3><a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">LLM Wiki</a></h3>
       <p class="by">Andrej Karpathy · April 2026</p>
-      <p>Easy to overlook, because it’s only a short note. Most document chatbots search your files again for every question, and nothing builds up. Karpathy has <strong>the model keep a wiki instead</strong>. Each new source gets worked into the existing pages, with links between them and a note wherever two sources disagree.</p>
+      <p>This one is a short note and easy to miss. If you ask a chatbot about your documents, it usually searches all of them again for every question and keeps nothing. Karpathy has the model write and look after a wiki. When you add a source, it updates the pages that are already there, links them up and notes where two sources disagree.</p>
       <h3><a href="https://github.com/karpathy/autoresearch">autoresearch</a></h3>
       <p class="by">Andrej Karpathy · March 2026</p>
-      <p>My favourite of the three. An agent changes the training code, trains for five minutes, checks the validation score, keeps the change if it helped and undoes it if it didn’t. Then it goes again, all night if you let it.</p>
-      <p>Read <a href="https://github.com/karpathy/autoresearch/blob/master/program.md">program.md</a>, the instructions the agent works from. I like its rule on complexity: <strong>a tiny gain that adds twenty lines of hacky code probably isn’t worth keeping, but the same gain from deleting code definitely is.</strong></p>
+      <p>My favourite of the three. An agent edits some training code, trains for five minutes and looks at the score. If the score got better it keeps the change, otherwise it goes back and tries something else. You can leave it running while you sleep.</p>
+      <p>Do read <a href="https://github.com/karpathy/autoresearch/blob/master/program.md">program.md</a>, which is the instructions he gives the agent. There’s a nice bit about complexity. If twenty lines of ugly code buy you a tiny improvement, it’s probably not worth it, but if you get the same improvement by deleting code, keep it.</p>
       <h2>Mathematics after AI</h2>
       <h3><a href="https://terrytao.wordpress.com/2026/10/10/math-2-0/">Math 2.0</a></h3>
       <p class="by">Terence Tao · October 2026</p>
-      <p>Tao’s argument is that mathematics was built around <strong>proof scarcity</strong>. Proofs were hard to come by, so its institutions and rewards grew up around finding them. Now that AI is making proofs abundant, solving problems is no longer a good stand-in for what mathematicians actually care about, which is understanding. The <a href="https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf">slides from his Caltech lecture</a> are worth going through in full.</p>
+      <p>Tao says mathematics grew up in a time when proofs were scarce, so its jobs, prizes and habits were built around finding them. AI is making proofs plentiful, and he worries that solving problems for its own sake will now hurt the field, since the problems were mostly a way of getting to understanding. The <a href="https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf">slides from his Caltech talk</a> are worth reading all the way through.</p>
       <h3><a href="https://terrytao.wordpress.com/2026/10/21/mathematics-is-a-subject-for-the-young/">Mathematics is a subject for the young</a></h3>
       <p class="by">Tristan Buckmaster, on Tao’s blog · October 2026</p>
-      <p>The title is an old cliché, and Buckmaster gives it a new meaning: the next generation will decide what mathematics becomes. He thinks <strong>the race to be first to a famous result is over, but mathematics isn’t</strong>, just as chess carried on after Deep Blue. He also wants young researchers’ ideas protected from AI companies, and credit given for understanding.</p>
+      <p>You’ve probably heard that mathematicians do their best work young. Buckmaster means something else by it, that the people starting out now will decide what the subject turns into. The post argues that the race to solve a famous problem first is finished, and that mathematics will carry on the way chess did after Deep Blue. It also asks for AI companies to be kept away from young researchers’ unpublished ideas, and for more credit for people who help others understand a result.</p>
       <h3><a href="https://gowers.wordpress.com/2026/08/12/what-sort-of-maths-are-llms-good-at/">What sort of maths are LLMs good at?</a></h3>
       <p class="by">Timothy Gowers · August 2026</p>
-      <p>The most technical of these. The famous problems LLMs have solved were mostly settled by finding an example or a counterexample, and Gowers asks why. His answer is that it probably has little to do with counterexamples as such. <strong>Some searches simply suit what LLMs are good at: knowing a great deal, and trying many paths a person would dismiss as unlikely to work.</strong></p>
-      <p>He is also careful about the difference between finding an example and proving that something exists, which turns out to be harder to pin down than it sounds.</p>
+      <p>The most technical one here. Most of the famous problems LLMs have solved came down to finding an example or a counterexample, and Gowers wonders why. He doubts it has much to do with counterexamples themselves. LLMs know a huge amount and can try lots of ideas a person would give up on, and some of these searches happen to reward that.</p>
+      <p>He also spends a while on what counts as “finding an example” in the first place. It’s harder to pin down than it sounds.</p>
       <h3><a href="https://www.daniellitt.com/blog/2026/2/20/mathematics-in-the-library-of-babel/">Mathematics in the Library of Babel</a></h3>
       <p class="by">Daniel Litt · February 2026</p>
-      <p>Litt, an algebraic geometer in Toronto, has been testing language models on maths since 2020. Here he admits he underrated them. He had expected them to solve two or three of the ten First Proof problems, and all the attempts together seem to have solved six to eight. <strong>I like it when people publish their wrong predictions and explain how they changed their minds.</strong></p>
-      <p>The title comes from Borges’s story about a library that holds every possible book. Litt imagines one filled with proofs, and asks what a mathematician would do there. His answer is that they would be thrilled and get straight to work, because the point was always to understand. I’d add finding the proofs, recognising them, and deciding which are worth reading. Maybe that is what research will become.</p>
+      <p>Litt is an algebraic geometer in Toronto who has been trying to get language models to do maths since 2020. Litt guessed they would solve two or three of the ten First Proof problems. Put together, all the attempts seem to have solved six to eight, and this essay is an attempt to work out why the guess was off. I wish more people did that in public.</p>
+      <p>The title is from the Borges story about a library with every possible book in it. Litt imagines one full of proofs and asks what a mathematician would do there. The answer is that they’d be thrilled and start working right away, because they came to understand things. I think they’d also spend a lot of time looking for the right proof and deciding which ones were worth reading, and maybe that’s what research will look like.</p>
       <h3><a href="https://terrytao.wordpress.com/2026/11/02/egoless-mathematics-in-the-ai-era/">Egoless Mathematics in the AI Era</a></h3>
       <p class="by">Karthik C. S., Amit Sahai and Jie Xue, on Tao’s blog · November 2026</p>
-      <p>More philosophy than mathematics. It starts from whether mathematics is invented or discovered, and ends up asking what the work is worth if you take your own name out of it. It stayed with me because I think about academic prestige a lot.</p>
-      <p><strong>If AI solved your problem tomorrow, would you be glad it was solved, or sad that you weren’t the one to solve it?</strong> I suspect the distance between those two feelings says a lot about why we do research.</p>
+      <p>More philosophy than maths. The authors begin with whether mathematics is invented or discovered, and get to what the work is worth if your name isn’t on it. I think about academic prestige a lot, so this one stayed with me.</p>
+      <p>Say AI solves your problem tomorrow. Are you happy it’s solved, or a bit sad it wasn’t you? I think the answer says something about why you do research.</p>
       <h2>Engineering and industry</h2>
       <h3><a href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a></h3>
       <p class="by">Addy Osmani, Morgan Westlee Lunt and Qing Wang · October 2026</p>
-      <p>What code review looks like when Claude writes about 90% of the code: automated checks first, with human attention saved for the riskier changes.</p>
+      <p>Claude writes about 90% of Claude Code’s own code, so the team had to rethink who reads it. Automated checks go first, and people spend their time on the changes that could do real damage.</p>
       <h3><a href="https://blog.eladgil.com/p/ai-10x-in-2027">AI 10X in 2027</a></h3>
       <p class="by">Elad Gil · December 2026</p>
-      <p>Predictions for next year from an investor, who says up front that many are probably wrong. The main argument is that AI is improving much faster than people can understand or adopt it.</p>
+      <p>An investor’s predictions for next year, and it says at the top that many are probably wrong. The main point is that AI is moving much faster than people can understand it or start using it.</p>
     </article>
 
     <section class="message post-message">
