@@ -89,6 +89,36 @@
       <h3><a href="https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/">Five Basic Questions About Reward Hacking on METR Tasks</a></h3>
       <p class="by">Tim Hua，METR · 2026 年 12 月</p>
       <p>這篇看 14 個模型怎樣在 39 個任務上作弊，而這些任務是因為以前有模型作弊才被挑出來的。我最感興趣的是評審那一部分：<strong>同一份 prompt、同一份 transcript，不同模型對甚麼算作弊，看法仍然差很遠。</strong>在這個實驗裏，Claude 比 GPT-6 寬鬆得多。</p>
+      <h2>Karpathy 的三個作品</h2>
+      <h3><a href="https://karpathy.github.io/2026/02/12/microgpt/">microgpt</a></h3>
+      <p class="by">Andrej Karpathy · 2026 年 2 月</p>
+      <p>用 200 行純 Python 寫成的完整 GPT，不用安裝任何套件。Tokenizer、autograd、attention、Adam、訓練和推理全都在裏面。<strong>Karpathy 的意思是，演算法就只有這麼多，其餘都是為了效率。</strong>想知道語言模型到底在做甚麼，可以由這裏開始。</p>
+      <h3><a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">LLM Wiki</a></h3>
+      <p class="by">Andrej Karpathy · 2026 年 4 月</p>
+      <p>因為只是一則短筆記，很容易被忽略。一般的 RAG 每次收到問題都要重新翻一遍文件，甚麼也沒有累積下來。Karpathy 的想法是<strong>讓模型一直維護一個 wiki</strong>：每加入一份新資料，就整理進現有的頁面，互相連結，遇到說法矛盾的地方也會記下來。</p>
+      <h3><a href="https://github.com/karpathy/autoresearch">autoresearch</a></h3>
+      <p class="by">Andrej Karpathy · 2026 年 3 月</p>
+      <p>三個之中我最推薦這個。Agent 改訓練程式，訓練五分鐘，看驗證分數，有進步就留下，沒有就還原，然後再來一次。你去睡覺，它可以做一整晚。</p>
+      <p>建議直接讀 <a href="https://github.com/karpathy/autoresearch/blob/master/program.md">program.md</a>，也就是給 agent 的指引。我喜歡它對複雜度的取捨：<strong>為了一點點進步而多加二十行醜陋的程式，多半不值得；刪掉程式而得到同樣的進步，就一定要留。</strong></p>
+      <h2>AI 之後的數學</h2>
+      <h3><a href="https://terrytao.wordpress.com/2026/10/10/math-2-0/">Math 2.0</a></h3>
+      <p class="by">陶哲軒 · 2026 年 10 月</p>
+      <p>陶哲軒認為，現在的數學制度建立在<strong>「證明稀缺」（proof scarcity）</strong>之上：證明難得，所以機構和獎勵都圍繞着尋找證明而設。當 AI 令證明變得充裕，「解決問題」就不再足以代表數學家真正在乎的東西，也就是理解。<a href="https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf">他在 Caltech 演講的投影片</a>值得整份看完。</p>
+      <h3><a href="https://terrytao.wordpress.com/2026/10/21/mathematics-is-a-subject-for-the-young/">Mathematics is a subject for the young</a></h3>
+      <p class="by">Tristan Buckmaster，刊於陶哲軒的 blog · 2026 年 10 月</p>
+      <p>標題是一句老話，Buckmaster 給了它新的意思：數學會變成怎樣，由下一代決定。他認為<strong>搶先解決著名難題的競賽已經結束，但數學沒有</strong>，就像西洋棋在 Deep Blue 之後仍然有人下。他也主張保護年輕研究者的想法，不要被 AI 公司拿走，並且把功勞歸於理解，而不只是誰先做到。</p>
+      <h3><a href="https://gowers.wordpress.com/2026/08/12/what-sort-of-maths-are-llms-good-at/">What sort of maths are LLMs good at?</a></h3>
+      <p class="by">Timothy Gowers · 2026 年 8 月</p>
+      <p>這幾篇之中最 technical 的一篇。LLM 解決的著名難題，大多是靠找到例子或反例，Gowers 想知道為甚麼。他的答案是，這多半與「反例」本身無關，<strong>而是某些搜尋剛好適合 LLM 的長處：知識面廣，又可以大量嘗試人類覺得機會很低的路。</strong></p>
+      <p>他也仔細區分「找到一個例子」和「證明某樣東西存在」，原來這條界線比想像中難畫。</p>
+      <h3><a href="https://www.daniellitt.com/blog/2026/2/20/mathematics-in-the-library-of-babel/">Mathematics in the Library of Babel</a></h3>
+      <p class="by">Daniel Litt · 2026 年 2 月</p>
+      <p>Litt 是多倫多大學的代數幾何學家，從 2020 年起就拿語言模型來試數學。他在文中承認自己低估了它們：First Proof 的十道題，他原本預計模型能解兩三道，結果把所有嘗試加起來，似乎解了六至八道。<strong>我很喜歡這類文章，因為作者願意公開自己的錯誤預測，也肯說清楚自己怎樣改變想法。</strong></p>
+      <p>標題來自波赫士的小說，裏面有一座收藏了所有可能的書的圖書館。Litt 想像一座放滿證明的圖書館，問數學家在裏面還能做甚麼。他的答案是，他們會興奮得馬上開工，因為目的從來都是理解。我會再加上尋找、辨認，以及判斷哪些證明值得讀。或許將來的研究就是這個樣子。</p>
+      <h3><a href="https://terrytao.wordpress.com/2026/11/02/egoless-mathematics-in-the-ai-era/">Egoless Mathematics in the AI Era</a></h3>
+      <p class="by">Karthik C. S.、Amit Sahai、Jie Xue，刊於陶哲軒的 blog · 2026 年 11 月</p>
+      <p>這篇比較接近哲學。作者從數學是發明還是發現說起，一直問到：如果拿走自己的名字，這份工作還有甚麼價值？我一直在想學術名聲的問題，所以特別有感覺。</p>
+      <p><strong>如果你研究的問題明天被 AI 解決了，你會高興，還是會因為解決它的人不是自己而失落？</strong>這兩種心情之間的距離，大概說明了我們為甚麼做研究。</p>
       <h2>工程與行業</h2>
       <h3><a href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a></h3>
       <p class="by">Addy Osmani、Morgan Westlee Lunt、Qing Wang · 2026 年 10 月</p>

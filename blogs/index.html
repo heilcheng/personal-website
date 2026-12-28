@@ -89,6 +89,36 @@
       <h3><a href="https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/">Five Basic Questions About Reward Hacking on METR Tasks</a></h3>
       <p class="by">Tim Hua, METR · December 2026</p>
       <p>A look at how 14 models cheat on 39 tasks, chosen because earlier models had cheated on them. The part that interests me most is the judging. <strong>Given the same prompt and the same transcript, different models still disagree about what counts as cheating.</strong> Here, Claude models were much more lenient than GPT-6 ones.</p>
+      <h2>Three things by Karpathy</h2>
+      <h3><a href="https://karpathy.github.io/2026/02/12/microgpt/">microgpt</a></h3>
+      <p class="by">Andrej Karpathy · February 2026</p>
+      <p>A whole GPT in 200 lines of plain Python, with nothing to install. It has the tokenizer, autograd, attention, the Adam optimizer, training and inference. <strong>Karpathy’s point is that this is the entire algorithm, and everything else is efficiency.</strong> If you want to know what a language model actually does, start here.</p>
+      <h3><a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">LLM Wiki</a></h3>
+      <p class="by">Andrej Karpathy · April 2026</p>
+      <p>Easy to overlook, because it’s only a short note. Most document chatbots search your files again for every question, and nothing builds up. Karpathy has <strong>the model keep a wiki instead</strong>. Each new source gets worked into the existing pages, with links between them and a note wherever two sources disagree.</p>
+      <h3><a href="https://github.com/karpathy/autoresearch">autoresearch</a></h3>
+      <p class="by">Andrej Karpathy · March 2026</p>
+      <p>My favourite of the three. An agent changes the training code, trains for five minutes, checks the validation score, keeps the change if it helped and undoes it if it didn’t. Then it goes again, all night if you let it.</p>
+      <p>Read <a href="https://github.com/karpathy/autoresearch/blob/master/program.md">program.md</a>, the instructions the agent works from. I like its rule on complexity: <strong>a tiny gain that adds twenty lines of hacky code probably isn’t worth keeping, but the same gain from deleting code definitely is.</strong></p>
+      <h2>Mathematics after AI</h2>
+      <h3><a href="https://terrytao.wordpress.com/2026/10/10/math-2-0/">Math 2.0</a></h3>
+      <p class="by">Terence Tao · October 2026</p>
+      <p>Tao’s argument is that mathematics was built around <strong>proof scarcity</strong>. Proofs were hard to come by, so its institutions and rewards grew up around finding them. Now that AI is making proofs abundant, solving problems is no longer a good stand-in for what mathematicians actually care about, which is understanding. The <a href="https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf">slides from his Caltech lecture</a> are worth going through in full.</p>
+      <h3><a href="https://terrytao.wordpress.com/2026/10/21/mathematics-is-a-subject-for-the-young/">Mathematics is a subject for the young</a></h3>
+      <p class="by">Tristan Buckmaster, on Tao’s blog · October 2026</p>
+      <p>The title is an old cliché, and Buckmaster gives it a new meaning: the next generation will decide what mathematics becomes. He thinks <strong>the race to be first to a famous result is over, but mathematics isn’t</strong>, just as chess carried on after Deep Blue. He also wants young researchers’ ideas protected from AI companies, and credit given for understanding.</p>
+      <h3><a href="https://gowers.wordpress.com/2026/08/12/what-sort-of-maths-are-llms-good-at/">What sort of maths are LLMs good at?</a></h3>
+      <p class="by">Timothy Gowers · August 2026</p>
+      <p>The most technical of these. The famous problems LLMs have solved were mostly settled by finding an example or a counterexample, and Gowers asks why. His answer is that it probably has little to do with counterexamples as such. <strong>Some searches simply suit what LLMs are good at: knowing a great deal, and trying many paths a person would dismiss as unlikely to work.</strong></p>
+      <p>He is also careful about the difference between finding an example and proving that something exists, which turns out to be harder to pin down than it sounds.</p>
+      <h3><a href="https://www.daniellitt.com/blog/2026/2/20/mathematics-in-the-library-of-babel/">Mathematics in the Library of Babel</a></h3>
+      <p class="by">Daniel Litt · February 2026</p>
+      <p>Litt, an algebraic geometer in Toronto, has been testing language models on maths since 2020. Here he admits he underrated them. He had expected them to solve two or three of the ten First Proof problems, and all the attempts together seem to have solved six to eight. <strong>I like it when people publish their wrong predictions and explain how they changed their minds.</strong></p>
+      <p>The title comes from Borges’s story about a library that holds every possible book. Litt imagines one filled with proofs, and asks what a mathematician would do there. His answer is that they would be thrilled and get straight to work, because the point was always to understand. I’d add finding the proofs, recognising them, and deciding which are worth reading. Maybe that is what research will become.</p>
+      <h3><a href="https://terrytao.wordpress.com/2026/11/02/egoless-mathematics-in-the-ai-era/">Egoless Mathematics in the AI Era</a></h3>
+      <p class="by">Karthik C. S., Amit Sahai and Jie Xue, on Tao’s blog · November 2026</p>
+      <p>More philosophy than mathematics. It starts from whether mathematics is invented or discovered, and ends up asking what the work is worth if you take your own name out of it. It stayed with me because I think about academic prestige a lot.</p>
+      <p><strong>If AI solved your problem tomorrow, would you be glad it was solved, or sad that you weren’t the one to solve it?</strong> I suspect the distance between those two feelings says a lot about why we do research.</p>
       <h2>Engineering and industry</h2>
       <h3><a href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a></h3>
       <p class="by">Addy Osmani, Morgan Westlee Lunt and Qing Wang · October 2026</p>
