@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blog 推薦 · 鄭曦琳</title>
+<meta name="description" content="為甚麼我現在看 blog 多過看會議論文，以及我推薦的文章。" />
+<meta property="og:title" content="Blog 推薦" />
+<meta property="og:description" content="為甚麼我現在看 blog 多過看會議論文，以及我推薦的文章。" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://haileycheng.com/zh/blogs/" />
+<link rel="canonical" href="https://haileycheng.com/zh/blogs/" />
+<link rel="alternate" hreflang="en" href="https://haileycheng.com/blogs/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://haileycheng.com/zh/blogs/" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Herr+Von+Muellerhoff&display=swap" />
+<link rel="stylesheet" href="/style.css?v=14" />
+<script src="/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="hail"><a href="/zh/">Hail<span class="sr-only">ey Cheng</span></a></p>
+    <nav class="links" aria-label="其他平台">
+      <a href="https://linkedin.com/in/heilcheng" title="LinkedIn">[li]</a>
+      <a href="https://x.com/haileyhmt" title="X">[x]</a>
+      <a href="https://www.threads.net/@hmtwinter" title="Threads">[th]</a>
+      <a href="https://github.com/heilcheng" title="GitHub">[gh]</a>
+      <button type="button" id="theme" title="淺色／深色" aria-label="切換淺色或深色">[&#9680;]</button>
+    </nav>
+    <a class="lang" href="/blogs/" lang="en" hreflang="en">Read in English</a>
+  </header>
+
+  <main>
+    <div class="post-head">
+      <a class="back" href="/zh/#blogs">&larr; 札記</a>
+      <h1>Blog 推薦</h1>
+      <span class="date">2026 年 12 月</span>
+    </div>
+    <article class="prose">
+      <p>我現在已經很少看 A* 會議的論文了。太多文章無法復現，數量也多得沒有人看得完，而大型實驗室很多最好的研究，都直接發在自己的 blog 上。</p>
+      <p>先說復現。Hugging Face 今年夏天做了<a href="https://huggingface.co/blog/icml-2026-open-reproductions">一個很有意思的實驗</a>：超過 1,200 人用 coding agent，在 19 天內嘗試復現 2,226 篇 ICML 2026 論文。</p>
+      <ul>
+        <li><strong>266 篇</strong>的所有主張都獲得驗證。</li>
+        <li>1,103 篇至少有一項主張獲得驗證。</li>
+        <li><strong>496 篇</strong>至少有一項主張被推翻或受到質疑，其中 242 篇，不同團隊對同一項主張得出相反結論。</li>
+        <li>502 篇只有小規模（toy scale）的證據，另有 280 篇無法判斷，最常見的原因是缺少程式碼或數據等材料。</li>
+      </ul>
+      <p>這些類別互有重疊，判決也是由 AI 評審作出，所以我只當它是個大概。未獲驗證，不等於論文是錯的。</p>
+      <p>再說數量。<a href="https://huggingface.co/blog/icml-2026-open-reproductions">ICML 2026</a> 收到 23,918 篇投稿，錄取 6,352 篇。NeurIPS 2026 的<a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">主會議</a>、<a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/">評估與數據集</a>和<a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-position-paper-track/">立場論文</a>三個 track 合共收到 35,536 篇，錄取 9,006 篇。<strong>單是兩個會議，就超過 15,000 篇。</strong>每天讀三篇，也要大約十四年才讀得完。</p>
+      <p>所以，以下是我更推薦的 blog 文章。</p>
+      <h2>用程式碼代替權重</h2>
+      <h3><a href="https://trinkle23897.github.io/learning-beyond-gradients/#zh">Learning Beyond Gradients</a></h3>
+      <p class="by">Jiayi Weng · 2026 年 5 月</p>
+      <ul>
+        <li><strong>改的是程式碼，權重不動。</strong>Coding agent 看失敗紀錄、改程式、加測試，再試一次。作者把這個過程叫做 Heuristic Learning。</li>
+        <li><strong>很多人手寫的規則其實夠用，只是維護成本太高。</strong>Coding agent 改變了這個成本。</li>
+        <li><strong>「遺忘」變成工程問題。</strong>舊能力可以用回歸測試和重播保存，但系統也要不斷精簡，否則最後會亂得沒有人敢碰。</li>
+      </ul>
+      <h3><a href="https://trinkle23897.github.io/beating-neural-nets/#zh">Beating Neural Nets with Code</a></h3>
+      <p class="by">Jiayi Weng · 2026 年 12 月</p>
+      <ul>
+        <li>作者在上一篇說，無法想像 agent 用純 Python 解決 ImageNet。半年後做到了：<strong>不用神經網絡，也不用梯度下降，top-1 準確率達 66.0%</strong>，高於 AlexNet 的 56.5%，低於 ResNet-18 的 69.8%。</li>
+        <li><strong>讓模型花力氣寫程式，可以比直接叫它下場更強。</strong>模型親自下圍棋，對 Pachi 32 局贏 6 局；它寫出來的程式，512 局贏了 75%。</li>
+        <li>它不是處處都贏。57 個 Atari 遊戲中，它勝 Agent57 的有 19 個，輸的有 37 個。至於單靠程式碼就能走到 AGI，那是作者的猜想，文中也說得很清楚。</li>
+      </ul>
+      <h2>訓練</h2>
+      <h3><a href="https://timxsy.com/blog/frontier-sft/">Frontier SFT Recipe: Make SFT Great Again</a></h3>
+      <p class="by">Shuyao Xu · 2026 年 12 月</p>
+      <ul>
+        <li><strong>好的 SFT 數據取決於兩件事：</strong>任務要像用戶真正會問的，軌跡（trajectory）要比模型本來寫得出的更好。</li>
+        <li><strong>容易驗證的任務，往往沒那麼真實。</strong>兩種都要有。</li>
+        <li><strong>沒有更強的 teacher 時，進步越大，數據通常就越 off-policy。</strong>Rejection sampling 慢而穩，加提示則較快，風險也較高。</li>
+        <li>要小心提示洩漏。給了具體提示後，40 次 rollout 有 35 次在思考過程中提到它，答案裏卻一次也沒有。</li>
+      </ul>
+      <h2>可解釋性</h2>
+      <h3><a href="https://transformer-circuits.pub/2026/nla/index.html">Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations</a></h3>
+      <p class="by">Kit Fraser-Taliente、Subhash Kantamneni、Euan Ong 等，Anthropic · 2026 年 5 月</p>
+      <p>這是我今年讀到最有意思的 interpretability 研究之一。研究者同時訓練兩個模組：一個把 activation 寫成文字，另一個把文字還原成 activation。因為目標是還原，模型要自己想辦法說清楚內部裝着甚麼。</p>
+      <p>作者也坦白說，這些解釋有時會無中生有。它讓我想起自己一直在想的 code distillation：<strong>如果自然語言可以成為神經網絡內部表徵的中介，那麼可執行的程式碼呢？</strong></p>
+      <h2>Reward hacking 與評估</h2>
+      <h3><a href="https://alignment.anthropic.com/2026/graft/">Reducing Reward Hacking by Localizing Bad Behavior Instead of Penalizing It</a></h3>
+      <p class="by">Shawn Hu、Jake Ward 等，Anthropic Alignment Blog · 2026 年 10 月</p>
+      <p>直接懲罰作弊，模型可能只是學會作弊得更隱蔽。GRAFT 的做法是<strong>把從已發現的作弊中學到的東西，集中在一組指定參數裏，訓練完再整組移除</strong>。目前只在小模型和簡單的 monitor 上試過。</p>
+      <h3><a href="https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/">Five Basic Questions About Reward Hacking on METR Tasks</a></h3>
+      <p class="by">Tim Hua，METR · 2026 年 12 月</p>
+      <p>這篇看 14 個模型怎樣在 39 個任務上作弊，而這些任務是因為以前有模型作弊才被挑出來的。我最感興趣的是評審那一部分：<strong>同一份 prompt、同一份 transcript，不同模型對甚麼算作弊，看法仍然差很遠。</strong>在這個實驗裏，Claude 比 GPT-6 寬鬆得多。</p>
+      <h2>工程與行業</h2>
+      <h3><a href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a></h3>
+      <p class="by">Addy Osmani、Morgan Westlee Lunt、Qing Wang · 2026 年 10 月</p>
+      <p>當大約九成程式碼都由 Claude 寫，code review 會變成怎樣？先由自動檢查把關，人的注意力留給風險較高的改動。</p>
+      <h3><a href="https://blog.eladgil.com/p/ai-10x-in-2027">AI 10X in 2027</a></h3>
+      <p class="by">Elad Gil · 2026 年 12 月</p>
+      <p>一位投資人對明年的預測，開頭就說很多大概會錯。核心論點是，AI 進步的速度遠遠快過人們理解和採用它的速度。</p>
+    </article>
+
+    <section class="message post-message">
+      <h2>留言</h2>
+      <form id="msg-form" data-page="blogs" data-anonymous novalidate>
+        <label class="sr-only" for="msg-body">你的留言</label>
+        <textarea id="msg-body" name="message" rows="4" maxlength="2000" required
+          placeholder="最近讀到甚麼好文章？告訴我。"></textarea>
+        <div class="msg-row">
+          <label class="sr-only" for="msg-from">你的電郵（選填）</label>
+          <input id="msg-from" name="email" type="email" autocomplete="email"
+            placeholder="電郵（選填，想收到回覆才需要）" />
+          <input type="text" name="_honey" class="msg-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" id="msg-send">[送出]</button>
+        </div>
+        <p id="msg-status" class="msg-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a href="mailto:haileycheng@proton.me">haileycheng [at] proton [dot] me</a>
+  </footer>
+
+</div>
+<script src="/message.js?v=2" defer></script>
+</body>
+</html>

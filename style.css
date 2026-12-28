@@ -560,3 +560,9 @@ article.prose { max-width: 680px; }
   section { margin-bottom: 2.3rem; }
   .post-head h1 { font-size: 1.6rem; }
 }
+
+/* ---- Blog recommendations ---- */
+
+.prose h3:has(+ .by) { margin: 1.5rem 0 0.1rem; line-height: 1.4; }
+.prose .by { margin-bottom: 0.6rem; font-size: 0.82rem; color: var(--muted); }
+#blogs h3 { margin: 0.8rem 0 0.1rem; font-size: 0.82rem; font-weight: 700; color: var(--muted); }

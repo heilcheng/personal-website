@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blog recommendations · Hailey Cheng</title>
+<meta name="description" content="Why I read blogs more than conference papers now, and the posts I would recommend." />
+<meta property="og:title" content="Blog recommendations" />
+<meta property="og:description" content="Why I read blogs more than conference papers now, and the posts I would recommend." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://haileycheng.com/blogs/" />
+<link rel="canonical" href="https://haileycheng.com/blogs/" />
+<link rel="alternate" hreflang="en" href="https://haileycheng.com/blogs/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://haileycheng.com/zh/blogs/" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Herr+Von+Muellerhoff&display=swap" />
+<link rel="stylesheet" href="/style.css?v=14" />
+<script src="/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="hail"><a href="/">Hail<span class="sr-only">ey Cheng</span></a></p>
+    <nav class="links" aria-label="Elsewhere">
+      <a href="https://linkedin.com/in/heilcheng" title="LinkedIn">[li]</a>
+      <a href="https://x.com/haileyhmt" title="X">[x]</a>
+      <a href="https://www.threads.net/@hmtwinter" title="Threads">[th]</a>
+      <a href="https://github.com/heilcheng" title="GitHub">[gh]</a>
+      <button type="button" id="theme" title="Light or dark" aria-label="Switch between light and dark">[&#9680;]</button>
+    </nav>
+    <a class="lang" href="/zh/blogs/" lang="zh-Hant" hreflang="zh-Hant">閱讀中文版</a>
+  </header>
+
+  <main>
+    <div class="post-head">
+      <a class="back" href="/#blogs">&larr; Commonplace Book</a>
+      <h1>Blog recommendations</h1>
+      <span class="date">December 2026</span>
+    </div>
+    <article class="prose">
+      <p>I rarely read A* conference papers any more. Too many of them can’t be reproduced, there are far more than anyone could read, and the big labs now put a lot of their best work straight on their blogs.</p>
+      <p>On reproducibility, Hugging Face ran <a href="https://huggingface.co/blog/icml-2026-open-reproductions">a good experiment</a> this summer. More than 1,200 people used coding agents to try to reproduce 2,226 ICML 2026 papers in 19 days:</p>
+      <ul>
+        <li><strong>266 papers</strong> had every extracted claim verified.</li>
+        <li>1,103 had at least one claim verified.</li>
+        <li><strong>496</strong> had at least one claim falsified or contested. In 242 of those, separate teams reached opposite verdicts on the same claim.</li>
+        <li>502 had evidence only at toy scale, and 280 couldn’t be settled either way, most often because artifacts were missing.</li>
+      </ul>
+      <p>The groups overlap, and an AI judge gave the verdicts, so I read this as a rough picture. An unverified paper isn’t necessarily wrong.</p>
+      <p>On volume, <a href="https://huggingface.co/blog/icml-2026-open-reproductions">ICML 2026</a> accepted 6,352 of 23,918 submissions. NeurIPS 2026 accepted 9,006 of 35,536 across its <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">main</a>, <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/">evaluations and datasets</a> and <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-position-paper-track/">position paper</a> tracks. That is <strong>over 15,000 papers from two conferences</strong>. At three a day, they would take about fourteen years to read.</p>
+      <p>So here are the blog posts I’d recommend instead.</p>
+      <h2>Code instead of weights</h2>
+      <h3><a href="https://trinkle23897.github.io/learning-beyond-gradients/">Learning Beyond Gradients</a></h3>
+      <p class="by">Jiayi Weng · May 2026</p>
+      <ul>
+        <li><strong>The agent edits code and leaves the weights alone.</strong> A coding agent reads failures, changes the program, adds tests and tries again. Weng calls this Heuristic Learning.</li>
+        <li><strong>Hand-written rules were often good enough, just too expensive to maintain.</strong> Coding agents change that cost.</li>
+        <li><strong>Forgetting becomes an engineering problem.</strong> Old abilities can be kept as regression tests and replays, but the system also has to be simplified, or it turns into a mess nobody dares touch.</li>
+      </ul>
+      <h3><a href="https://trinkle23897.github.io/beating-neural-nets/">Beating Neural Nets with Code</a></h3>
+      <p class="by">Jiayi Weng · December 2026</p>
+      <ul>
+        <li>In the first post, Weng couldn’t imagine an agent solving ImageNet in plain Python. Six months later one reached <strong>66.0% top-1 with no neural network and no gradient descent</strong>, ahead of AlexNet (56.5%) and behind ResNet-18 (69.8%).</li>
+        <li><strong>Spending the model’s effort on writing a program can beat asking it to play.</strong> Choosing Go moves directly, the model won 6 of 32 games against Pachi. The program it wrote won 75% of 512.</li>
+        <li>It doesn’t win everywhere. On 57 Atari games it beat Agent57 on 19 and lost on 37. The idea that code alone could reach AGI is Weng’s guess, and is presented as one.</li>
+      </ul>
+      <h2>Training</h2>
+      <h3><a href="https://timxsy.com/blog/frontier-sft/">Frontier SFT Recipe: Make SFT Great Again</a></h3>
+      <p class="by">Shuyao Xu · December 2026</p>
+      <ul>
+        <li><strong>Good SFT data comes down to two things:</strong> tasks that look like what users ask for, and trajectories better than what the model already writes.</li>
+        <li><strong>Tasks that are easy to verify tend to be less realistic.</strong> A good mix needs both.</li>
+        <li><strong>Without a stronger teacher, bigger gains usually mean less on-policy data.</strong> Rejection sampling is slow and safe. Hints are faster and riskier.</li>
+        <li>Check for leaks. With a specific hint, 35 of 40 rollouts mentioned it in their thinking and none did in the answer.</li>
+      </ul>
+      <h2>Interpretability</h2>
+      <h3><a href="https://transformer-circuits.pub/2026/nla/index.html">Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations</a></h3>
+      <p class="by">Kit Fraser-Taliente, Subhash Kantamneni, Euan Ong et al., Anthropic · May 2026</p>
+      <p>One of the most interesting interpretability papers I read this year. It trains two modules together: one turns an activation into a sentence, and the other turns the sentence back into the activation. Because the goal is to rebuild the original, the model has to find its own way of describing what is inside it.</p>
+      <p>The authors are open that the explanations can make things up. What stayed with me is a question about code distillation, which I’ve been thinking about for a while: <strong>if plain language can stand between a network and its internal representations, could executable code do the same?</strong></p>
+      <h2>Reward hacking and evaluation</h2>
+      <h3><a href="https://alignment.anthropic.com/2026/graft/">Reducing Reward Hacking by Localizing Bad Behavior Instead of Penalizing It</a></h3>
+      <p class="by">Shawn Hu, Jake Ward et al., Anthropic Alignment Blog · October 2026</p>
+      <p>If you punish a model for cheating, it may just learn to cheat where you can’t see. GRAFT <strong>steers what the model learns from detected cheating into a separate set of parameters, then removes them after training</strong>. So far it has only been tested on small models with simple monitors.</p>
+      <h3><a href="https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/">Five Basic Questions About Reward Hacking on METR Tasks</a></h3>
+      <p class="by">Tim Hua, METR · December 2026</p>
+      <p>A look at how 14 models cheat on 39 tasks, chosen because earlier models had cheated on them. The part that interests me most is the judging. <strong>Given the same prompt and the same transcript, different models still disagree about what counts as cheating.</strong> Here, Claude models were much more lenient than GPT-6 ones.</p>
+      <h2>Engineering and industry</h2>
+      <h3><a href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a></h3>
+      <p class="by">Addy Osmani, Morgan Westlee Lunt and Qing Wang · October 2026</p>
+      <p>What code review looks like when Claude writes about 90% of the code: automated checks first, with human attention saved for the riskier changes.</p>
+      <h3><a href="https://blog.eladgil.com/p/ai-10x-in-2027">AI 10X in 2027</a></h3>
+      <p class="by">Elad Gil · December 2026</p>
+      <p>Predictions for next year from an investor, who says up front that many are probably wrong. The main argument is that AI is improving much faster than people can understand or adopt it.</p>
+    </article>
+
+    <section class="message post-message">
+      <h2>Leave a message</h2>
+      <form id="msg-form" data-page="blogs" data-anonymous novalidate>
+        <label class="sr-only" for="msg-body">Your message</label>
+        <textarea id="msg-body" name="message" rows="4" maxlength="2000" required
+          placeholder="Read something good lately? Send it to me."></textarea>
+        <div class="msg-row">
+          <label class="sr-only" for="msg-from">Your email (optional)</label>
+          <input id="msg-from" name="email" type="email" autocomplete="email"
+            placeholder="your email, only if you want a reply" />
+          <input type="text" name="_honey" class="msg-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" id="msg-send">[send]</button>
+        </div>
+        <p id="msg-status" class="msg-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a href="mailto:haileycheng@proton.me">haileycheng [at] proton [dot] me</a>
+  </footer>
+
+</div>
+<script src="/message.js?v=2" defer></script>
+</body>
+</html>

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Herr+Von+Muellerhoff&display=swap" />
-<link rel="stylesheet" href="/style.css?v=13" />
+<link rel="stylesheet" href="/style.css?v=14" />
 <script src="/theme.js"></script>
 </head>
 <body class="home">
@@ -88,6 +88,35 @@
           <li><span class="what">The Watching Brief</span><span class="note">吳靄儀</span></li>
           <li><span class="what">The Art of Invisibility</span><span class="note">Kevin Mitnick</span></li>
           <li><span class="what">Digital Minimalism</span><span class="note">Cal Newport</span></li>
+        </ul>
+      </div>
+    </details>
+    <details class="entry" id="blogs">
+      <summary>Blog 推薦</summary>
+      <div class="entry-body writing">
+        <p class="lead">我現在很少看 A* 會議的論文了：太多無法復現，而大型實驗室也直接在 blog 發表。<a href="/zh/blogs/">原因、重點和筆記</a>。</p>
+        <h3>用程式碼代替權重</h3>
+        <ul class="list">
+          <li><span class="what"><a href="https://trinkle23897.github.io/learning-beyond-gradients/#zh">Learning Beyond Gradients</a></span><span class="note">Jiayi Weng</span></li>
+          <li><span class="what"><a href="https://trinkle23897.github.io/beating-neural-nets/#zh">Beating Neural Nets with Code</a></span><span class="note">Jiayi Weng</span></li>
+        </ul>
+        <h3>訓練</h3>
+        <ul class="list">
+          <li><span class="what"><a href="https://timxsy.com/blog/frontier-sft/">Frontier SFT Recipe</a></span><span class="note">Shuyao Xu</span></li>
+        </ul>
+        <h3>可解釋性</h3>
+        <ul class="list">
+          <li><span class="what"><a href="https://transformer-circuits.pub/2026/nla/index.html">Natural Language Autoencoders</a></span><span class="note">Anthropic</span></li>
+        </ul>
+        <h3>Reward hacking 與評估</h3>
+        <ul class="list">
+          <li><span class="what"><a href="https://alignment.anthropic.com/2026/graft/">Localizing Reward Hacking (GRAFT)</a></span><span class="note">Anthropic</span></li>
+          <li><span class="what"><a href="https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/">Five Questions About Reward Hacking</a></span><span class="note">METR</span></li>
+        </ul>
+        <h3>工程與行業</h3>
+        <ul class="list">
+          <li><span class="what"><a href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a></span><span class="note">Claude Code</span></li>
+          <li><span class="what"><a href="https://blog.eladgil.com/p/ai-10x-in-2027">AI 10X in 2027</a></span><span class="note">Elad Gil</span></li>
         </ul>
       </div>
     </details>
@@ -185,7 +214,7 @@
   // Phones give each section its own screen, so there is room for the form.
   if (window.matchMedia("(max-width: 600px)").matches) document.getElementById("message").open = true;
   // Coming back from a post lands on /#writing, so open that list.
-  if (location.hash === "#writing") document.getElementById("writing").open = true;
+  if (location.hash === "#writing" || location.hash === "#blogs") document.querySelector(location.hash).open = true;
 </script>
 <script src="/stars.js" defer></script>
 <script src="/message.js?v=2" defer></script>
