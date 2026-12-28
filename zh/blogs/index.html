@@ -42,74 +42,128 @@
       <span class="date">2026 年 12 月</span>
     </div>
     <article class="prose">
-      <p class="mt-note">中文版由英文版機器翻譯而成，日後會再整理。</p>
-      <p>我現在已經很少看 A* 會議的論文了。很多都復現不了，數量又多到沒有人追得上，而大型實驗室最好的東西，往往直接放上 blog。</p>
-      <p>復現這件事，Hugging Face 今年夏天<a href="https://huggingface.co/blog/icml-2026-open-reproductions">真的試過</a>。1,200 多人花了 19 天，用 coding agent 去復現 2,226 篇 ICML 2026 論文。所有主張都過關的有 266 篇。有 496 篇至少一項主張被推翻或受到質疑，其中 242 篇，是不同團隊試同一項主張，得出相反的結論。另外 502 篇只做到小規模的驗證。判決是 AI 評審下的，所以數字看個大概就好，沒有人驗證成功的論文也可能是對的。</p>
-      <p>數量也很誇張。<a href="https://huggingface.co/blog/icml-2026-open-reproductions">ICML 2026</a> 收到 23,918 篇，錄取 6,352 篇。NeurIPS 把<a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">主會議</a>、<a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/">評估與數據集</a>和<a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-position-paper-track/">立場論文</a>加起來，收到 35,536 篇，錄取 9,006 篇。每天讀三篇，光是這兩個會議就要讀十四年左右。</p>
-      <p>下面是我會推薦的 blog 文章。</p>
+      <p>我現在已經很少讀 A* 會議的論文了。一來很多論文根本無法復現，二來數量實在多得讀不完。況且，現在不少大型實驗室都會直接把最好的研究發表在自己的 blog 上。</p>
+      <p>關於復現問題，Hugging Face 今年夏天做了<a href="https://huggingface.co/blog/icml-2026-open-reproductions">一個很有意思的實驗</a>。1,200 多人在 19 天內，利用 coding agents 嘗試復現 2,226 篇 ICML 2026 的論文。</p>
+      <ul>
+        <li>266 篇的所有提取出的主張都得到驗證。</li>
+        <li>496 篇至少有一項主張被推翻或受到質疑。當中有 242 篇，不同團隊對同一項主張得出了相反的結論。</li>
+        <li>502 篇只完成了小規模的驗證。</li>
+      </ul>
+      <p>當然，這些結果也是由 AI 評審的，看看就好。未能成功復現也不代表原來的研究有誤。</p>
+      <p>至於數量，<a href="https://huggingface.co/blog/icml-2026-open-reproductions">ICML 2026</a> 收到 23,918 篇投稿，錄取了 6,352 篇。NeurIPS 的<a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">主會議</a>、<a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/">Evaluations &amp; Datasets Track</a>和 <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-position-paper-track/">Position Paper Track</a> 加起來則收到 35,536 篇，錄取了 9,006 篇。</p>
+      <p>假設你每天讀三篇，全年無休，光是今年這兩個會議的論文就夠你讀十四年了。</p>
+      <p>以下是我今年讀過、覺得值得推薦的 blog 文章。</p>
       <h2>用程式碼代替權重</h2>
       <h3><a href="https://trinkle23897.github.io/learning-beyond-gradients/#zh">Learning Beyond Gradients</a></h3>
-      <p class="by">Jiayi Weng · 2026 年 5 月</p>
-      <p>Weng 讓 coding agent 像訓練模型那樣去改進一個程式：看看哪裏失敗，改程式碼，加個測試，再試一次，由頭到尾沒有動過任何權重。Weng 把這個叫做 Heuristic Learning，並認為以前很多人手寫的規則其實行得通，只是沒有人負擔得起一直維護，現在這件事可以交給 agent。</p>
-      <p>文中也講到遺忘。舊的能力可以用測試和重播留住，不過隔一陣子還是要有人整理一下程式碼，不然會亂到沒有人想碰。</p>
+      <p class="by">N+E（Jiayi Weng）· 2026 年 5 月</p>
+      <p>N+E 提出了一個很簡單的想法。既然我們可以根據模型的錯誤來更新權重，為甚麼不能用同樣的方式來更新程式碼？</p>
+      <p>讓 coding agent 觀察程式在哪些地方出錯，修改程式碼，加入測試，再重複這個過程。整個過程不涉及任何權重更新。他把這種學習方式稱為 Heuristic Learning。</p>
+      <p>我很喜歡他對傳統 heuristic 的看法。很多手寫規則其實相當有效，只是隨着規則愈來愈多，維護它們所需的人力也愈來愈昂貴。現在我們有了 coding agents，或許值得重新考慮這條路。</p>
+      <p>至於 catastrophic forgetting，寫過軟件的人應該對他的解決方法很熟悉了。寫 regression tests，偶爾再 refactor 一下。</p>
       <h3><a href="https://trinkle23897.github.io/beating-neural-nets/#zh">Beating Neural Nets with Code</a></h3>
-      <p class="by">Jiayi Weng · 2026 年 12 月</p>
-      <p>上一篇裏，Weng 說無法想像 agent 用純 Python 解決 ImageNet。半年後就做到了，沒有神經網絡，也沒有梯度下降，top-1 準確率 66.0%。AlexNet 是 56.5%，ResNet-18 是 69.8%。</p>
-      <p>圍棋那個實驗很值得看。模型自己選每一步，對圍棋程式 Pachi 下 32 局，贏了 6 局。改為讓它寫一個程式去下，那個程式 512 局贏了 75%。Atari 的成績就比較參差，57 個遊戲對 Agent57，19 勝 37 負。文中還猜有一天單靠程式碼也能走到 AGI，但也講明只是猜。</p>
+      <p class="by">N+E（Jiayi Weng）· 2026 年 12 月</p>
+      <p>五月寫上一篇文章時，N+E 還說自己很難想像 agent 怎樣用純 Python 解決 ImageNet。</p>
+      <p>半年後，他做到了。</p>
+      <p>沒有神經網絡，沒有梯度下降，ImageNet top-1 accuracy 達到 66.0%。作為參考，AlexNet 是 56.5%，ResNet-18 是 69.8%。</p>
+      <p>我個人更喜歡圍棋那個實驗。讓模型直接決定每一步棋，對上圍棋程式 Pachi，32 局只贏了 6 局。讓同一個模型寫一個會下圍棋的程式，結果在 512 局中取得了 75% 的勝率。</p>
+      <p>當然，這個方法也有局限。在 Atari 的 57 個遊戲中，對上 Agent57 的成績是 19 勝 37 負。</p>
+      <p>我讀完後一直在想，既然我們拿不到 frontier models 的完整思維鏈，能不能透過它們寫出來的程式碼，蒸餾出它們對某個問題的理解？</p>
+      <p>Distillation 為甚麼一定要是 neural network to neural network？</p>
       <h2>訓練</h2>
       <h3><a href="https://timxsy.com/blog/frontier-sft/">Frontier SFT Recipe: Make SFT Great Again</a></h3>
       <p class="by">Shuyao Xu · 2026 年 12 月</p>
-      <p>這篇很實用，教你怎樣準備 SFT 數據。任務要像真實用戶會問的，示範的答案也要比模型自己寫的好。麻煩在於，容易檢查的任務通常最不真實，所以最後兩種都要放一些。</p>
-      <p>如果沒有更強的模型可以學，可以讓自己的模型多試幾次，挑最好的留下，慢但穩妥。也可以先給它提示，訓練前再刪掉，這樣快一點，也容易出事。文中有一次測試，40 次裏有 35 次模型在思考時提到了那個提示，答案裏卻完全沒有提。</p>
+      <p>一篇很實用的 SFT 指南。</p>
+      <p>好的 SFT 數據需要滿足兩個看似理所當然、實際上很難同時滿足的條件。問題要接近真實用戶會提出的問題，答案又要比模型自己生成的好。</p>
+      <p>偏偏愈容易驗證答案的任務，往往離真實的使用場景愈遠。</p>
+      <p>我比較感興趣的是，當你手上已經沒有更強的模型可以用來蒸餾時，該怎樣繼續改善自己的模型？</p>
+      <p>一個方法是讓模型多試幾次，從中挑出最好的答案。另一個方法是先給模型一些提示，生成答案後再把提示從訓練數據中移除。</p>
+      <p>後者快得多，也有一些意想不到的問題。在其中一個實驗裏，模型有 35/40 次在思維鏈中提及提示，最終答案卻隻字未提。</p>
       <h2>可解釋性</h2>
       <h3><a href="https://transformer-circuits.pub/2026/nla/index.html">Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations</a></h3>
       <p class="by">Kit Fraser-Taliente、Subhash Kantamneni、Euan Ong 等，Anthropic · 2026 年 5 月</p>
-      <p>這是我今年讀到最有意思的 interpretability 研究之一。他們同時訓練兩個模型，一個用文字描述 activation，另一個要憑那段文字把 activation 還原出來。沒有人教第一個模型怎樣描述，它要自己摸索出有用的說法。描述有時會出錯，作者也直接講了。</p>
-      <p>看完我又想起 code distillation。如果自然語言可以做這個中介，那真正能執行的程式碼可不可以？</p>
-      <h2>Reward hacking 與評估</h2>
+      <p>這是我今年讀過最有意思的 interpretability 研究之一。</p>
+      <p>研究人員訓練了兩個模型。一個負責用自然語言描述 LLM 的 activation，另一個則嘗試單憑這段描述還原原來的 activation。</p>
+      <p>有趣的是，沒有人事先告訴第一個模型應該怎樣解釋這些 activation。只要它的描述足以讓另一個模型還原就可以了。</p>
+      <p>當然，這些解釋也會出錯，文章裏有不少例子。</p>
+      <p>讀到這裏，我又想起了前面提到的 code distillation。如果自然語言可以作為中間表示，那麼一段可以直接執行、測試和修改的程式碼呢？</p>
+      <h2>Reward Hacking 與評估</h2>
       <h3><a href="https://alignment.anthropic.com/2026/graft/">Reducing Reward Hacking by Localizing Bad Behavior Instead of Penalizing It</a></h3>
       <p class="by">Shawn Hu、Jake Ward 等，Anthropic Alignment Blog · 2026 年 10 月</p>
-      <p>每次捉到模型作弊就罰它，它可能只會學懂怎樣藏得更好。GRAFT 照樣讓模型從那些作弊的紀錄裏學，只是把學到的東西推到另外一組參數，訓練完就刪掉。暫時只在小模型和簡單的 monitor 上試過。</p>
+      <p>每次發現模型作弊就懲罰它，有一個很麻煩的問題。你很難知道模型究竟學會了不作弊，還是學會了怎樣作弊才不會被發現。</p>
+      <p>GRAFT 的做法頗有意思。照樣讓模型從作弊的經驗中學習，但盡量把相關的學習集中在另一組參數裏，等訓練結束後再把它們刪掉。</p>
+      <p>目前的實驗還局限於較小的模型和相對簡單的 monitor。我很好奇這個方法 scale up 之後還有多少效果。</p>
       <h3><a href="https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/">Five Basic Questions About Reward Hacking on METR Tasks</a></h3>
       <p class="by">Tim Hua，METR · 2026 年 12 月</p>
-      <p>Tim Hua 看了 14 個模型怎樣在 39 個任務上作弊，選這些任務是因為以前有模型在上面作過弊。我最留意的是評審那部分。把同一份 prompt 和 transcript 交給不同模型，它們對甚麼算作弊還是談不攏。Claude 放過的，比 GPT-6 多很多。</p>
+      <p>Tim Hua 研究了 14 個模型在 39 個曾經出現過 reward hacking 的任務上的表現。</p>
+      <p>我最感興趣的是他對 LLM judges 的比較。即使給幾個模型完全相同的 prompt 和 transcript，它們對於甚麼行為構成作弊，仍然有相當大的分歧。Claude 的判斷就比 GPT-6 寬鬆得多。</p>
+      <p>我們經常討論怎樣準確地衡量模型作弊的頻率，但似乎連甚麼算是作弊都還沒有甚麼共識。</p>
       <h2>Karpathy 的三個作品</h2>
       <h3><a href="https://karpathy.github.io/2026/02/12/microgpt/">microgpt</a></h3>
       <p class="by">Andrej Karpathy · 2026 年 2 月</p>
-      <p>200 行 Python 寫成的完整 GPT，不用安裝任何東西。Tokenizer、autograd、attention、Adam、訓練和推理都有。Karpathy 說整套演算法就是這些，其他都是為了跑得快一點。想知道語言模型到底在做甚麼，我會建議由這裏看起。</p>
+      <p>200 行 Python，一個完整的 GPT，沒有任何第三方依賴。</p>
+      <p>Tokenizer、autograd、attention、Adam optimizer、訓練和推理都在裏面。</p>
+      <p>用 Karpathy 的話來說，這就是整套演算法了，剩下的都是為了提高效率。</p>
+      <p>如果你想知道 GPT 到底是怎樣運作的，我會建議從這裏開始。花一個下午逐行讀完，應該比看很多篇介紹 Transformer 的文章來得有用。</p>
       <h3><a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">LLM Wiki</a></h3>
       <p class="by">Andrej Karpathy · 2026 年 4 月</p>
-      <p>這篇只是一則短筆記，很容易錯過。平時拿自己的文件去問 chatbot，它每次都要重新找一遍，找完甚麼也沒有留下。Karpathy 的做法是讓模型自己寫一個 wiki，並且一直打理。你加一份新資料，它就更新原有的頁面，補上連結，兩份資料說法不同的地方也會記下來。</p>
+      <p>這只是一篇放在 GitHub Gist 上的短筆記。</p>
+      <p>平時我們把一堆文件交給 chatbot，每次提問，它都要重新搜尋、閱讀和整理資料。下次再問一個相關的問題，又得做一次差不多的工作。</p>
+      <p>Karpathy 的做法是讓 LLM 維護一個 wiki。每當你加入新的資料，它就更新相關的頁面，補上交叉引用，記錄不同來源之間的矛盾。</p>
+      <p>我喜歡這個想法的原因很簡單。讀過的東西總算可以累積下來了。</p>
       <h3><a href="https://github.com/karpathy/autoresearch">autoresearch</a></h3>
       <p class="by">Andrej Karpathy · 2026 年 3 月</p>
-      <p>三個之中我最喜歡這個。Agent 改一改訓練程式，訓練五分鐘，看看分數。好了就留下，沒有就還原，再試別的。你去睡覺，它可以繼續做。</p>
-      <p>記得看看 <a href="https://github.com/karpathy/autoresearch/blob/master/program.md">program.md</a>，那是他寫給 agent 的指示。裏面講複雜度的那段很好：多寫二十行難看的程式，只換來一點點進步，多半不值得；但如果是刪掉程式也有同樣的進步，就留下來。</p>
+      <p>三個作品之中，我最喜歡這個。</p>
+      <p>讓 agent 修改訓練程式，跑五分鐘，看看結果。有改善就保留，沒有就還原，然後繼續下一個實驗。</p>
+      <p>你可以去睡覺了。</p>
+      <p>除了程式碼，我也很推薦讀一下 <a href="https://github.com/karpathy/autoresearch/blob/master/program.md">program.md</a>，也就是 Karpathy 寫給 agent 的研究指引。</p>
+      <p>尤其喜歡他對複雜度的取捨。如果要多寫二十行醜陋的程式碼才能換來一點點性能提升，那大概不值得。但如果刪掉二十行程式碼也能得到同樣的提升，那就很值得了。</p>
+      <p>我希望更多人寫論文時也有這個習慣。</p>
       <h2>AI 之後的數學</h2>
       <h3><a href="https://terrytao.wordpress.com/2026/10/10/math-2-0/">Math 2.0</a></h3>
       <p class="by">陶哲軒 · 2026 年 10 月</p>
-      <p>陶哲軒說，數學是在證明很稀缺的年代發展起來的，所以職位、獎項和習慣都圍着找證明轉。現在 AI 令證明多了很多，他擔心一味追求解題反而會傷害這一行，因為那些難題本來多半是用來幫人理解數學的。<a href="https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf">他在 Caltech 演講的投影片</a>值得整份看完。</p>
+      <p>今天的數學界，從學術職位、獎項到研究者的職業生涯，很大程度上都建立在一個前提之上，即數學證明是一種相當稀缺的東西。</p>
+      <p>如果有一天證明變得很便宜，這些制度還合理嗎？</p>
+      <p>陶哲軒擔心，當 AI 愈來愈擅長解決公開難題，數學界對解題的執着反而可能妨礙數學的發展。畢竟，當初提出很多這些問題，本來就是為了幫助我們理解某些數學現象。</p>
+      <p>也很推薦他在 Caltech 演講的<a href="https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf">投影片</a>，值得從頭到尾讀一遍。</p>
       <h3><a href="https://terrytao.wordpress.com/2026/10/21/mathematics-is-a-subject-for-the-young/">Mathematics is a subject for the young</a></h3>
       <p class="by">Tristan Buckmaster，刊於陶哲軒的 blog · 2026 年 10 月</p>
-      <p>大家都聽過數學家年輕時最厲害這種說法。Buckmaster 講的是另一回事：數學會變成甚麼樣子，要由現在剛入行的人決定。文章認為，搶先解出著名難題的比賽已經完了，但數學會繼續下去，就像 Deep Blue 之後大家照樣下西洋棋。作者也希望年輕研究者未發表的想法不會被 AI 公司拿走，而幫助別人看懂結果的人可以得到更多肯定。</p>
+      <p>我們都聽過數學是年輕人的學問這句話。通常說這句話的人都想告訴你，數學家的創造力在年輕時就達到了巔峰。</p>
+      <p>Buckmaster 給了這句話一個我更喜歡的解讀。未來的數學會是甚麼樣子，取決於今天這群剛剛開始做數學的年輕人。</p>
+      <p>在他看來，爭先解決著名數學難題的時代已經結束了。數學當然還會繼續存在，正如 Deep Blue 擊敗 Kasparov 之後，大家依然很喜歡下西洋棋。</p>
+      <p>他也談到一些比較現實的問題。例如怎樣保護年輕研究者尚未發表的想法，避免它們被 AI 公司挪用，以及怎樣讓那些花時間幫助別人理解數學的人得到應有的肯定。</p>
       <h3><a href="https://gowers.wordpress.com/2026/08/12/what-sort-of-maths-are-llms-good-at/">What sort of maths are LLMs good at?</a></h3>
       <p class="by">Timothy Gowers · 2026 年 8 月</p>
-      <p>這裏最 technical 的一篇。LLM 解決的著名難題，大多是找到了一個例子或反例，Gowers 想知道為甚麼。他懷疑跟反例本身關係不大。LLM 懂的東西多，又可以不停試一些人類早就放棄的想法，而有些搜尋剛好就需要這樣。</p>
-      <p>他也花了不少篇幅講，到底怎樣才算「找到一個例子」。這件事比聽起來難說清楚。</p>
+      <p>這大概是這份清單裏最 technical 的一篇。</p>
+      <p>Gowers 留意到，LLM 解決的著名數學難題中，有相當一部分涉及尋找某個例子或反例。為甚麼偏偏是這類問題？</p>
+      <p>他的猜想是，這或許跟反例本身沒有太大關係。LLM 接觸過的數學遠比任何一位數學家廣泛，也很樂意反覆嘗試一些人類數學家可能很早就放棄的思路。某些問題恰好很適合這樣的搜尋方式。</p>
+      <p>文章還花了不少篇幅討論，到底怎樣的數學問題才算是在「尋找一個例子」。</p>
+      <p>原來連這件事也很難定義。</p>
       <h3><a href="https://www.daniellitt.com/blog/2026/2/20/mathematics-in-the-library-of-babel/">Mathematics in the Library of Babel</a></h3>
       <p class="by">Daniel Litt · 2026 年 2 月</p>
-      <p>Litt 是多倫多的代數幾何學家，從 2020 年起就試着叫語言模型做數學。First Proof 有十道題，Litt 猜模型會解出兩三道，結果把所有嘗試加起來，似乎解了六至八道。寫這篇，就是想弄清楚自己為甚麼猜錯。我希望多一些人肯公開這樣做。</p>
-      <p>標題來自波赫士的小說，講一座收藏了所有可能的書的圖書館。Litt 想像裏面放滿證明，然後問數學家在那裏會做甚麼。答案是他們會很興奮，馬上開工，因為他們本來就是為了弄懂東西而來。我覺得他們還會花很多時間找對的證明，再決定哪些值得讀，或許以後的研究就是這樣。</p>
+      <p>Daniel Litt 是多倫多大學的代數幾何學家，早在 2020 年就開始嘗試用語言模型做數學了。</p>
+      <p>First Proof 公布十道數學題時，他估計 AI 大概能解出其中兩三道。結果綜合各種嘗試，AI 似乎解出了六至八道。</p>
+      <p>於是他寫了一篇文章，試圖弄清楚自己為甚麼會估錯。</p>
+      <p>我很希望有更多學者願意公開做這件事。</p>
+      <p>文章的標題來自波赫士的小說《巴別圖書館》。小說裏有一座收藏了所有可能的書的圖書館。Litt 請讀者想像，假如有一座圖書館收藏了所有可能的數學證明，數學家走進去之後會做甚麼？</p>
+      <p>他認為，數學家大概會興奮得馬上開始工作。畢竟他們當初選擇做數學，就是因為有些東西很想弄懂。</p>
+      <p>我想，他們大概也得花上不少時間，從無數個正確的證明中找出那幾個真正值得讀的。</p>
       <h3><a href="https://terrytao.wordpress.com/2026/11/02/egoless-mathematics-in-the-ai-era/">Egoless Mathematics in the AI Era</a></h3>
       <p class="by">Karthik C. S.、Amit Sahai、Jie Xue，刊於陶哲軒的 blog · 2026 年 11 月</p>
-      <p>比較像哲學。作者由數學是發明還是發現講起，一直講到，如果上面沒有你的名字，這份工作還值得甚麼。我常常想學術名聲的事，所以看完一直記得。</p>
-      <p>假如你研究的問題明天被 AI 解決了，你會開心，還是會有點失落，因為解決的人不是你？我覺得答案多少說明了你為甚麼做研究。</p>
+      <p>這篇比較接近哲學。</p>
+      <p>作者從一個很古老的問題談起。數學究竟是人類發明的，還是人類發現的？然後慢慢談到個人在數學研究中的角色，以及我們為甚麼那麼在意一個定理上面寫着誰的名字。</p>
+      <p>我自己經常思考學術聲望這件事，所以對這篇文章特別有印象。</p>
+      <p>假如你花了幾年研究的問題，明天早上被 AI 解決了，你的第一個反應會是高興終於知道答案了，還是有點失落，因為解決它的人不是你？</p>
+      <p>我想我兩者都會有。</p>
       <h2>工程與行業</h2>
       <h3><a href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a></h3>
       <p class="by">Addy Osmani、Morgan Westlee Lunt、Qing Wang · 2026 年 10 月</p>
-      <p>Claude Code 大約九成的程式碼都是 Claude 自己寫的，所以團隊要重新想想由誰來看。現在先過自動檢查，人就集中看那些出錯會很麻煩的改動。</p>
+      <p>Claude Code 大約九成的程式碼都是 Claude 自己寫的。</p>
+      <p>這帶來了一個很實際的問題。當寫程式碼的速度快了這麼多，誰有時間把它們全部讀完？</p>
+      <p>文章介紹了 Claude Code 團隊目前的 code review 流程，包括哪些工作可以交給自動化工具，哪些改動仍然值得工程師花時間逐行檢查。</p>
       <h3><a href="https://blog.eladgil.com/p/ai-10x-in-2027">AI 10X in 2027</a></h3>
       <p class="by">Elad Gil · 2026 年 12 月</p>
-      <p>一位投資人對明年的預測，一開頭就說很多大概會錯。文章最想講的是，AI 走得太快，大家來不及理解，也來不及用。</p>
+      <p>一位投資人對明年 AI 行業的預測。很欣賞他在文章一開始就承認，自己大概會猜錯不少。</p>
+      <p>我比較認同他的一個觀察是，即使明天所有 frontier labs 都停止發佈新模型，光是弄清楚現有模型能做些甚麼，再把它們好好用起來，恐怕也夠大家忙上好一陣子了。</p>
     </article>
 
     <section class="message post-message">
